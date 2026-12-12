@@ -1,0 +1,64 @@
+Degree-nine example, exact unscaled Python integers
+Branch 1 m 3 truncations (36, 59) boxes (S, C-h, C+h) (10, 4, 3) (2, 1, 0) (1, 0, 0)
+Odd degree | ordinary Legendre coefficient | zonal power coefficient
+1 [0.349297504381, 0.349297504382] [1.207873979776, 1.207873979777]
+3 [-0.028869433577, -0.028869433576] [2.488134866999, 2.488134867000]
+5 [0.007301972384, 0.007301972385] [-5.657641694904, -5.657641694903]
+7 [0.003771092091, 0.003771092092] [3.383057988058, 3.383057988059]
+9 [0.000108043174, 0.000108043175] [-0.375218511176, -0.375218511175]
+Zonal lower (h/t) and upper (C-h) (1, 0) (4, 3)
+Total C = 9/5
+All-directions one-sided model 5/9 [0.55555555555555555555, 0.55555555555555555556]
+All-directions equal model 5/7 [0.71428571428571428571, 0.71428571428571428572]
+Three-branch example, exact unscaled Python integers
+Branch 1 m 3 truncations (31, 53) boxes (S, C-h, C+h) (41, 6, 5) (33, 6, 5) (1, 0, 0)
+Branch 2 m 5 truncations (104, 100) boxes (S, C-h, C+h) (5, 3, 1) (11, 3, 3) (7, 4, 2)
+Odd degree | ordinary Legendre coefficient | zonal power coefficient
+1 [0.739042047574, 0.739042047575] [0.113981619973, 0.113981619974]
+3 [-0.007072358161, -0.007072358160] [-7.789884844560, -7.789884844559]
+5 [0.009203957461, 0.009203957462] [160.755223207719, 160.755223207720]
+7 [0.007062999517, 0.007062999518] [-949.409111852246, -949.409111852245]
+9 [0.002769148053, 0.002769148054] [2838.145674901518, 2838.145674901519]
+11 [-0.000062431649, -0.000062431648] [-4960.719387981425, -4960.719387981424]
+13 [-0.000951700138, -0.000951700137] [5284.352104157755, 5284.352104157756]
+15 [-0.000693148807, -0.000693148806] [-3372.935166485995, -3372.935166485994]
+17 [-0.000232659862, -0.000232659861] [1181.372538497192, 1181.372538497193]
+19 [-0.000023861593, -0.000023861592] [-173.466529676753, -173.466529676752]
+Zonal lower (h/t) and upper (C-h) (6, 5) (4, 3)
+Total C = 5/3
+All-directions one-sided model 3/5 [0.60000000000000000000, 0.60000000000000000000]
+All-directions equal model 3/4 [0.75000000000000000000, 0.75000000000000000000]
+Bernstein mode: downward integer rounding, projective rescaling.
+Branch 1 m 3 truncations (68, 118) boxes (S, C-h, C+h) (183, 9, 8) (381, 11, 10) (6, 2, 1)
+Branch 2 m 3 truncations (81, 137) boxes (S, C-h, C+h) (202, 9, 8) (523, 11, 8) (7, 2, 2)
+Branch 3 m 3 truncations (91, 152) boxes (S, C-h, C+h) (247, 9, 8) (537, 10, 9) (7, 2, 2)
+Branch 4 m 3 truncations (108, 176) boxes (S, C-h, C+h) (321, 9, 9) (632, 10, 10) (10, 3, 2)
+Branch 5 m 5 truncations (116, 152) boxes (S, C-h, C+h) (206, 9, 7) (738, 11, 11) (5, 2, 1)
+Branch 6 m 5 truncations (144, 176) boxes (S, C-h, C+h) (311, 8, 8) (548, 11, 11) (7, 2, 2)
+Branch 7 m 5 truncations (270, 258) boxes (S, C-h, C+h) (351, 10, 8) (336, 12, 12) (119, 10, 10)
+Branch 8 m 13 truncations (377, 194) boxes (S, C-h, C+h) (265, 10, 8) (274, 11, 11) (12, 5, 4)
+Zonal lower (h/t) and upper (C-h) (24, 11) (25, 10)
+Total C = 1622986950963/1000000000000
+All-directions one-sided model 1000000000000/1622986950963 [0.61614789903680345256, 0.61614789903680345257]
+All-directions equal model 2000000000000/2622986950963 [0.76248949666551814705, 0.76248949666551814706]
+Joint integration order: monomials first
+Independent two-loss construction
+  m 3 total sign and cap boxes 674
+  m 3 total sign and cap boxes 1186
+  m 3 total sign and cap boxes 1125
+  m 5 total sign and cap boxes 1661
+  m 3 total sign and cap boxes 1804
+  m 3 total sign and cap boxes 1134
+  m 5 total sign and cap boxes 1434
+  m 3 total sign and cap boxes 1221
+  m 5 total sign and cap boxes 821
+  m 13 total sign and cap boxes 645
+  m 17 total sign and cap boxes 628
+Joint D [2.59955458448179767144, 2.59955458448179767145] silence margin [0.028997221936653, 0.028997221936654]
+Joint gamma [0.06086920300663210135, 0.06086920300663210136]
+Even correction needed at most [0.00001404127107655, 0.00001404127107656] reserve 1096982126163/78125000000000000
+Joint zonal sign and cap boxes (12, 7) (10, 5)
+Unnormalized A [1.10488211213122925, 1.10488211213122926] B [1.49467247235056841, 1.49467247235056842] mass [1.66042378748842977, 1.66042378748842978]
+All-directions direct equal model [0.76936257154942006193, 0.76936257154942006194]
+Unequal-efficiency mixing delta [0.023432366481202328, 0.023432366481202329]
+PASS

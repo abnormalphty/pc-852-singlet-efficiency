@@ -1,0 +1,16 @@
+Numerical demonstration only. All 100000 trials included. Seed 852
+Alice 0.769362571549, Bob 0.769362571549, angle 60.000000 degrees
+Rows Alice, columns Bob. Order +, -, miss.
+Observed counts
+ [[ 7415 22308  8866]
+ [22035  7382  8916]
+ [ 8989  8837  5252]]
+Observed proportions
+ [[0.07415 0.22308 0.08866]
+ [0.22035 0.07382 0.08916]
+ [0.08989 0.08837 0.05252]]
+Target probabilities
+ [[0.07398985 0.22196954 0.0887219 ]
+ [0.22196954 0.07398985 0.0887219 ]
+ [0.0887219  0.0887219  0.05319362]]
+Maximum absolute frequency error 0.00161954

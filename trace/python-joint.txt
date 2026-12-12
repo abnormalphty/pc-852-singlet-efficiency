@@ -1,0 +1,21 @@
+Bernstein mode: exact unscaled Python integers.
+Joint integration order: products first
+Independent two-loss construction
+  m 3 total sign and cap boxes 824
+  m 3 total sign and cap boxes 1416
+  m 3 total sign and cap boxes 1436
+  m 5 total sign and cap boxes 1966
+  m 3 total sign and cap boxes 2146
+  m 3 total sign and cap boxes 1343
+  m 5 total sign and cap boxes 1688
+  m 3 total sign and cap boxes 1619
+  m 5 total sign and cap boxes 998
+  m 13 total sign and cap boxes 803
+  m 17 total sign and cap boxes 762
+Joint D [2.59955458448179767144, 2.59955458448179767145] silence margin [0.028997221936653, 0.028997221936654]
+Joint gamma [0.06086920300663210135, 0.06086920300663210136]
+Even correction needed at most [0.00001404127107655, 0.00001404127107656] reserve 1096982126163/78125000000000000
+Joint zonal sign and cap boxes (12, 7) (10, 5)
+Unnormalized A [1.10488211213122925, 1.10488211213122926] B [1.49467247235056841, 1.49467247235056842] mass [1.66042378748842977, 1.66042378748842978]
+All-directions direct equal model [0.76936257154942006193, 0.76936257154942006194]
+PASS

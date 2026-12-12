@@ -1,0 +1,9 @@
+Effective-net constants passed with rational arithmetic.
+Exact Abel inversion on odd Legendre polynomials through degree 203
+Requested absolute error 1/1000
+Sufficient k = 14 and n = 447999
+Stereographic denominator M = 3200 * 2^447999
+At most (2*M + 1)^2 axes on each arm.
+For 11 exact bisections with finite bracket [l, h], use [l/(1+c), h].
+c = 202/737235 and width at most 1150931/1509857280
+This estimates the size only. No astronomical net or LP was built.

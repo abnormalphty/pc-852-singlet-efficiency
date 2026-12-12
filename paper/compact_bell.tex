@@ -1,0 +1,45 @@
+\clearpage
+\section{A smaller test at 80 percent}\label{sec:shortbell}
+Start with the common 31 axes. At $a=b=4/5$ Section~\ref{sec:finite} supplies a local model. Keep Alice fixed and add at most 60 axes to Bob's menu. The following inequality already rules out locality. Use \eqref{eq:Bell} with $p=(-2208,-4200,-2808)$ by blocks. Each seed lists $q$ and a computational split $o$, then $v$ and $d'$ on two lines apiece, first 15 entries and last 16. All coefficients below are integers.
+
+{\fontsize{9.1}{10.55}\selectfont\color{ink}
+\begin{verbatim}
+  1  q = -452    o = -351
+   v   110  352 -178  258 -299   84  -84   84 -140  110 -352  258    0  140  299
+      -121  129 -172  444 -444  121 -202  169  -63   80 -169  285 -249   63  202  249
+   d  -196   99   -1   68   97  -87  -87 -110   39 -196   99   68   64   39   97
+       -64 -178  124   11   11  -64   36  -13  -83 -219  -13   80   52  -83   36   52
+
+  2  q = -513    o = -199
+   v    97  398  -86  207 -207   86  -70   62  -62   70 -234  128 -128  234    0
+      -103   81 -268  268 -250  250 -281   99  -48   48  -85  232 -232   85  -40   40
+   d  -159   87  -26   61   61  -26 -100  -42  -42 -100   71   30   30   71   15
+       -20 -175   76   76   61   61   33  -13 -112 -112  -24   69   69  -24   29   29
+
+  3  q = -431    o =  -58
+   v   126    0 -168  168 -168  168  -44   44  -44   44 -179  179 -179  179    0
+       -40   40    0    0 -117  117 -171  171  -70   70 -102  102 -102  102    0    0
+   d  -165  -40   33   33   33   33  -80  -80  -80  -80   29   29   29   29   40
+       -75  -75   65   65   50   50   74   74  -99  -99   42   42   42   42  -11  -11
+
+  4  q =  -16    o =    9
+   v    46    0 -166   81 -166   81  -81   46  -81   46    0   81    0   81  166
+       -40   40  176  176 -176   40 -113  113  -49   85 -113   49 -113   49  113  113
+   d   -91   -3   17    3   17    3    3  -91    3  -91   -3    3   -3    3   17
+       -51  -51   -1   -1   -1  -51   36   36  -40 -159   36  -40   36  -40   36   36
+
+  5  q =  -55    o =   43
+   v    14   51  -14    0    0   14  -14   51  -51   14  -51    0    0   51    0
+      -101   63 -101  101 -101  101   36   22  -22   22  -22   36  -36   22  -36   36
+   d   -39    8  -39    2    2  -39  -39    8    8  -39    8    2    2    8    2
+        27  -83   27   27   27   27   15  -31  -31  -31  -31   15   15  -31   15   15
+\end{verbatim}
+}
+\vspace{-4pt}
+The 60 images per seed give $30,30,15,10,6$ distinct column types up to a sign of $v$ with $d'$ fixed. This is an integer comparison of the columns. For each of the last three seeds, the three sums $\sum_{i\in\mathcal D}v_i X_i^{\rm raw}$ over blocks $\mathcal D$ are parallel to axis $1,25,17$, respectively, allowing zero sums. This follows by a Gram determinant in $\mathbb Z[\phi]$ for each sum. Normalization is constant within a block. The group preserves the menu, so all images of these three seeds use existing axes. Repeated columns can use the same measurement, reversing its spin labels if necessary. This preserves the quantum value and cannot raise the local maximum.
+
+\key{Check.} The local maximum is $113968$, with witness \code{++--++--0+--++-0+-+0-++-0--++-0} for Alice and best replies for Bob. The five norms $\norm{X^Tv}$ rounded down to six places are $2433.995341$, $1891.422978$, $1505.092498$, $1202.180110$ and $603.628493$. The five click columns sum to $-1034$ in total, giving $Q\in[396139.165401247001706,396139.165401247001707]$. With $p_A=86400$, $p_B=88020$, the violation at $4/5$ is
+\[
+ \tfrac{16}{25}Q-\tfrac45(86400+88020)-113968>25.065856798.
+\]
+The positive root is $0.7999454355881177\ldots$. This trades some sensitivity for a smaller set of directions.

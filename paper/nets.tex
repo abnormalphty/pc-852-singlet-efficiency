@@ -1,0 +1,182 @@
+\clearpage
+\section{An effective limit for both thresholds}\label{sec:nets}
+Compactness alone gives no accuracy estimate. Here we give a quantitative construction on a common fine net. The rate is very slow. Its purpose is to show that both constants admit finite linear-programming approximations with a prescribed error, even at unit singlet visibility.
+
+Use Euclidean chord distance on $\sphere$. A menu $X$ of unoriented axes has radius at most $\delta$ if each unit vector lies within $\delta$ of an oriented representative in $\pm X$. Let $\tau(X)$ be the critical efficiency on this common menu in either problem and $\tau$ the corresponding full-sphere threshold.
+
+\band{\key{Theorem.} Write $r=45001/45000$, $s_j=2^{-j}/100$ and $Z_n=\sum_{j=0}^n r^j$. If $X$ has radius at most $s_n/16$, then
+\begin{equation}\label{eq:netrate}
+ \boxed{\quad \frac{\tau(X)}{1+202000/Z_n}\ \le\ \tau\ \le\ \tau(X) . \quad}
+\end{equation}
+All constants are uniform over the finite law. The lower estimate is asymptotic and is not used in the numerical endpoints on page 1.}
+
+\subsection{How to obtain a finite problem for a requested error}
+Take the rational points
+\[
+ X_n=\left\{\frac{(2z_1,2z_2,1-|z|^2)}{1+|z|^2}:
+ \ z=(i/M,j/M),\quad i,j\in\mathbb Z,\ |i|,|j|\le M,\quad M=3200\cdot 2^n\right\},
+\]
+identifying antipodal duplicates. Every point of the upper hemisphere has parameters in the unit disk. The chord distance of two such images is $2|z-z'|/\sqrt{(1+|z|^2)(1+|z'|^2)}$. Rounding both coordinates gives radius at most $2/M=s_n/16$.
+
+The first four terms of the binomial expansion give $r^{32000}>2$. Thus, for $n=32000k-1$, we have $Z_n=45000(r^{n+1}-1)\ge45000(2^k-1)$. For an error $\varepsilon>0$ take $k\ge1$ large enough that
+\[
+ c_k=\frac{202000}{45000(2^k-1)}\le\varepsilon/2 .
+\]
+At rational trial efficiencies all nine-cell constraints are rational. Put a nonnegative variable on each deterministic word pair and impose normalization and these constraints. Exact finite linear feasibility, for example by elimination, decides each trial. Bisect $[0,1]$ to bracket $\tau(X_n)$ in $[l,h]$ of width at most $\varepsilon/2$. Feasibility is monotone by thinning. Then $[l/(1+c_k),h]$ encloses $\tau$ with width at most $\varepsilon$. In particular both thresholds are computable real numbers. The size of this algorithm is prohibitive even for a modest accuracy request.
+
+\subsection{Why this requires care}
+Interpolating nearby measurement directions can reduce the visibility. The target here has \emph{zero} probability of equal physical spins at parallel settings. A mixture with a positive probability of that event cannot be repaired by adding positive mass. We first remove potentially conflicting clicks in a finite neighborhood. We then repair the coincidence rate, the correlations near orthogonal settings and finally the residual signed kernel. The last repair uses several angular scales to keep every response probability nonnegative.
+
+\clearpage
+\section{Creating a neighborhood of agreement}\label{sec:gap}
+Let $\eta=\tau(X)$, attained by finite closedness. Put $(a,b)=(\eta,1)$ or $(\eta,\eta)$ and $p=ab$. The earlier constructions imply $\eta\ge1/2$. Also $\eta\le0.9$ here. Indeed the four-term correlation expression with signs $+,+,+,-$ is at most 2 on ternary words since $|v+w|+|v-w|\le2$ for $v,w\in[-1,1]$. For orthogonal Alice directions and their normalized sum and difference at Bob, the ideal reversed-spin value is $2\sqrt2\,p$. Replacing each direction by a net point changes each dot product by at most $2\delta$, so $p(2\sqrt2-8\delta)\le2$. This gives the stated bound in either case.
+
+Fix $s=s_j$, $0\le j\le n$. Extend deterministic words to opposite directions by changing their signs. Choose a maximal set of axes in $X$ separated by at least $s$ in the smaller of the two chord distances. Its oriented copies have mutual distances at least $s$. Denote a nearest oriented point to $x$ by $N(x)$, with measurable antipodally consistent ties. Then $|N(x)-x|\le s+\delta\le17s/16$.
+
+\subsection{Deleting a small set of Alice's clicks}
+For each oriented point $i$ in the subgrid, delete Alice's click if there exists an oriented point $j$ of this subgrid with $|i-j|\le27s/8$ and $A_iB_j=-1$. This is a preprocessing of a sampled pair of entire words. It uses no actual remote setting. A chordal cap of radius $d$ has normalized area $d^2/4$. Disjoint caps of radius $s/2$ give at most $\lfloor(2\cdot27/8+1)^2\rfloor=60$ neighbors. Hence
+\[
+ \Pr(\text{deletion at }i)
+ \le\sum_j p\,|i-j|^2/4\le171p s^2 .
+\]
+Apply these words at $N(x),N(y)$ after a common uniform rotation. Write $K^0(u),H^0(u)$ for the resulting signed and coincidence kernels, with $u=x\cdot y$. They are odd and even, respectively.
+
+\subsection{Smoothing only Bob's input}
+Before the rotation Bob privately replaces $y$ by a unit vector $z$ with normalized-area density
+\[
+ W_s(y,z)=16s^{-2}\big(1-|y-z|^2/s^2\big)_+^3.
+\]
+Write $K,H$ for the smoothed kernels and $D=p-H$. The singles are constant. Alice loses at most $171p s^2$, Bob is unchanged and $0\le D\le171p s^2$. If Bob is perfect, $D$ is constant. For $\theta=\arccos u\le s/4$, the two subgrid points are at distance at most $2(17s/16)+s+s/4=27s/8$. Thus $K=H$ in this entire neighborhood.
+
+Put $R=p u-K-D$. For an angular derivative denoted by a dot, the estimates used below are
+\begin{equation}\label{eq:rest}
+ |R|\le346p s^2,\qquad |\dot R|\le697p s,\qquad |\ddot R|\le2785p .
+\end{equation}
+To see the cancellation before smoothing, let $m(u)$ be the rotation average of $N(x)\cdot N(y)$. The two terms linear in $N(x)-x$ or $N(y)-y$ each contribute at most $(17s/16)^2/2$ in modulus. Indeed the conditional mean of the other rotated input is $u$ times the first, and $(N(x)-x)\cdot x=-|N(x)-x|^2/2$. The quadratic term is at most $(17s/16)^2$. Therefore $|m(u)-u|\le3s^2$.
+
+\clearpage
+\section{Bounds for the two correction terms}\label{sec:terms}
+The unsmoothed residual $R^0=p u-K^0-(p-H^0)$ equals $p(u-m(u))$ minus twice the probability that a deleted Alice click originally made a disagreeing double click with the chosen Bob output. This follows by considering the two signs and the miss separately. Consequently
+\[
+ -345p s^2\le R^0\le 3p s^2,\qquad
+ |R^0+171p s^2|\le174p s^2 .
+\]
+The smoothing sends $u$ to $\kappa u$, with $1-s^2/2\le\kappa\le1$ by rotational symmetry. Thus $R$ is the smoothing of $R^0$ plus $p(1-\kappa)u$.
+
+\subsection{Angular derivatives}
+Move $y$ at unit speed on a great circle. For $v=|y-z|^2/s^2\le1$ we have $|\dot v|\le2\sqrt v/s$, $|\ddot v|\le 2/s^2$. The area element after azimuthal integration is $(s^2/4)\dd v$. This proves normalization and gives
+\[
+ \int |\dot W_s|\le(24/s)\int_0^1(1-v)^2\sqrt v\dd v<4/s .
+\]
+The negative part of $\ddot W_s$ is at most $96s^{-4}(1-v)^2$ on the cap, integrating to at most $8/s^2$. The second derivative integrates to zero, so $\int|\ddot W_s|\le16/s^2$. The density is twice continuously differentiable across its support boundary. Apply these inequalities to the centered $R^0$ and add $p(1-\kappa)u$ to get \eqref{eq:rest}.
+
+\subsection{Writing small kernels as averages of products}
+Call $d$ a product bound for $J$ if $J(x,y)=d\,\mathbb E[f(x)g(y)]$ with $|f|,|g|\le1$. The functions may use shared randomness. Product bounds add by mixing, can be increased by dilution, and are preserved under random local changes of settings and simultaneous rotations.
+
+\key{Lemma.} For vector functions of norms bounded by $c_1,c_2$ in a finite-dimensional real Hilbert space, $3c_1c_2$ is a product bound for their scalar product.
+
+\key{Proof.} Normalize by the bounds, omitting a zero term. Extend to unit vectors $v,w$ using two separate extra coordinates so the scalar product is unchanged. For a common standard Gaussian $G$,
+\[
+ z=\EE\big[\sgn(v\cdot G)\sgn(w\cdot G)\big]=\tfrac2\pi\arcsin(v\cdot w).
+\]
+Indeed the probability of different signs is the angle divided by $\pi$ \cite{alon}. Expand $v\cdot w=\sin(\pi z/2)$. Each odd power uses independent Gaussian copies with the products of the local signs. Sample the degree with probabilities proportional to the absolute Taylor coefficients and put the coefficient sign on one side. Their sum is $\sinh(\pi/2)<3$. \hfill$\square$
+
+\key{Application.} A common product bound for $D$ and $p u-K$ is $d=50s$. Before smoothing and averaging, the deleted part in either kernel pairs a function of $L^2$ norm at most $\sqrt{171p}\,s$ with one of norm at most one on the finite word space. The geometric change in $p u$ is a sum of two dot products, using $x-N(x)$ against $y$ and $N(x)$ against $y-N(y)$. Smoothing adds at most $s^2/2$ in scalar-product norm. Thus $3(\sqrt{171}+2\cdot17/16+s/2)s<50s$. This argument controls a product representation, which a pointwise error estimate alone would not give.
+
+\clearpage
+\section{Local repairs on spherical caps}\label{sec:caprepair}
+Choose an independent uniform axis direction $w$ and put $I_x=\mathbf 1_{\{x\cdot w\ge31/32\}}$, with mean $m=1/64$. Let $B_0(v)$ be odd, zero for $0\le v\le1/2$ and one for $3/4\le v\le1$. In between use $10z^3-15z^4+6z^5$ at $z=4v-2$. Write $C_0=1-|B_0|$ and set
+\[
+ L(u)=m^{-1}\EE_w I_x B_0(y\cdot w),\qquad
+ \chi(u)=m^{-1}\EE_w I_x C_0(y\cdot w).
+\]
+Here $L$ is odd, $\chi$ even. On the cap $|w-x|\le1/4$. Thus $L=0$ for $|u|\le1/4$, $L=1$ for $\theta\le1/8$ and $1-\chi=L$ for $u\ge0$. For this last identity $y\cdot w\ge-1/4$, so $B_0$ cannot be negative. Polynomial differentiation gives $|\dot L|\le8$, $|\ddot L|\le248$.
+
+\subsection{Making the coincidence rate constant}
+In the equal-efficiency case write $D=d\,\EE[f(x)g(y)]$ as in Section~\ref{sec:terms}. Take a fair shared sign $\xi$ independent of these functions and $w$. Add a branch of mass $4d/m$ with click probabilities
+\[
+  I_x(1+\xi f(x))/2,\qquad (1+\xi g(y))/2.
+\]
+On a click Alice returns $+1$ and Bob's reversed output has conditional mean $B_0(y\cdot w)$. Hence the added coincidence kernel is $d+D$ and the signed kernel is $L(d+D)$. The coincidence total is now $p+d$. When Bob is perfect, skip this branch because $H=p-D$ is already constant.
+
+\subsection{Removing signed errors near orthogonality}
+In both cases take a fresh representation $p u-K=d\,\EE[f(x)g(y)]$. Add mass $2d/m$ with the same rule for Alice, while Bob always clicks with reversed mean
+\[
+ B_0(y\cdot w)+\xi C_0(y\cdot w)g(y).
+\]
+This lies in $[-1,1]$ since $|B_0|+C_0=1$. The added coincidence rate is $d$ and the signed kernel is $dL+\chi(p u-K)$. Apply a common random rotation and a simultaneous fair sign to the resulting laws to make singles constant and remove biases. The two kernels already depend only on $u$ and are unchanged.
+
+\subsection{The remaining signed error}
+Let $P_s$ denote the constant coincidence total, $p+2d$ or $p-D+d$, and $S_s(u)$ the signed total. In particular $0\le P_s-p\le100s$. Both cases now give exactly
+\begin{equation}\label{eq:resid}
+ P_s u-S_s(u)=F_s(u)+(P_s-p)(u-L(u)),\qquad
+ F_s=(1-\chi)(p u-K)-L D .
+\end{equation}
+For $u\ge0$, $F_s=L R$. Extend by oddness. It vanishes for $|u|\le1/4$ and equals $p(u-1)$ for $\theta\le s/4$. From \eqref{eq:rest} and the derivative bounds on $L$,
+\[
+ |\dot F_s|\le800p s,\qquad |\ddot F_s|\le3000p .
+\]
+The added mass at this scale is at most $6d/m=19200s$. In particular no local rule has been required to observe the other site's measurement direction.
+
+\clearpage
+\section{Inverting the hemisphere response}\label{sec:abel}
+For an odd kernel $J$ as in \eqref{eq:resid}, write $j(\theta)=J(\cos\theta)$. Define an odd latitude response $h_J$ by its values for $0\le t\le1$,
+\begin{equation}\label{eq:abel}
+ A(v)=-\sqrt v\,j'(\arcsin\sqrt v),\qquad
+ h_J(t)=\int_0^{t^2}\frac{A'(v)}{\sqrt{t^2-v}}\dd v .
+\end{equation}
+All $A$ used here have $A(0)=0$ and bounded continuous derivative, with the endpoint values given by limits. In particular $h_J$ is continuous. It is an algebraic correction at this stage and can have either sign for $t>0$.
+
+\subsection{Verification of the inverse}
+For continuous odd $h$ let $k(\theta)=\mathcal K(h,\sgn)(\cos\theta)$, evaluated on the two latitude coordinates. Move $y$ away from $x$ on a great circle at unit speed. Differentiating the integral over the hemisphere $y\cdot w>0$ gives the equator average of $h(x\cdot w)(y'\cdot w)$. Indeed at the equator use height $y\cdot w$ and azimuth $\varphi$, with $y'\cdot w=\cos\varphi$. As the angle increases by $e$ the lower boundary moves to height $-e\cos\varphi+O(e^2)$ uniformly, the sign jump is 2 and normalized area is height times azimuth divided by $4\pi$. Since $x\cdot w=-\sin\theta\cos\varphi$ there,
+\[
+ k'(\theta)=-\frac2\pi\int_0^1\frac{z\,h(z\sin\theta)}{\sqrt{1-z^2}}\dd z,\qquad
+ -\sqrt v\, k'(\arcsin\sqrt v)=\frac1\pi\int_0^v\frac{h(\sqrt b)}{\sqrt{v-b}}\dd b.
+\]
+Substitute \eqref{eq:abel} and interchange the integrals. The inner integral is
+$\int_a^v ((b-a)(v-b))^{-1/2}\dd b=\pi$ by a sine substitution. Boundedness of $A'$ gives absolute integrability. This yields $A(v)$ and hence $k'=j'$ on $(0,\pi/2)$. Both vanish in value at $\pi/2$ by oddness, so $\mathcal K(h_J,\sgn)=J$ everywhere. In particular $J(u)=u$ gives $h_J(t)=2t$.
+
+\subsection{Two estimates for the residual}
+For $J=F_s$ and $0<v<15/16$ we have
+\[
+ A'=-\frac{j'}{2\sqrt v}-\frac{j''}{2\sqrt{1-v}},\qquad
+ |A'|\le(\pi/4+2)3000p<9000p .
+\]
+Use $j'(0)=0$ and $\arcsin z\le\pi z/2$. For larger $v$, $A=0$. Also $|A(v)|\le800p s\sqrt v$. Applying the same derivative estimate to $L$ gives $|h_{u-L}(t)|\le2000t$ on $[0,1]$, using $A(v)=v$ for the linear term.
+
+When $0<t\le s/5$, $\arcsin t\le s/4$, so the agreement neighborhood gives $h_{F_s}(t)=2pt$. For $t>s/5$, split \eqref{eq:abel} at $t^2-\Delta$, with $\Delta=st/10$. The last part is bounded by $18000p\sqrt{\Delta}$. Integrate by parts on the first part, using $A(0)=0$ and $|A(v)|\le800p st$. It is bounded by $1600p st/\sqrt{\Delta}$. In sum,
+\begin{equation}\label{eq:ht}
+ h_{F_s}(t)=2pt\quad(0<t\le s/5),\qquad
+ |h_{F_s}(t)|\le11000p\sqrt{st}\quad(0\le t\le1).
+\end{equation}
+
+\clearpage
+\section{Why the mixture is positive}\label{sec:multiscale}
+At a single scale the bound in \eqref{eq:ht} can allow a negative response of order $t$ at $t\approx s$. The larger scales contribute with a known positive sign at that same latitude. We now make this compensation quantitative.
+
+\subsection{Combining the scales}
+Use unnormalized weights $w_j=r^j$, $0\le j\le n$, as in Section~\ref{sec:nets}. Fix $t>0$ and let $k$ be the first index with $s_k<5t$. If none exists all terms are positive. Otherwise
+\begin{align*}
+ \sum_{j=0}^n w_j h_{F_{s_j}}(t)/t
+ &\ge 2p\,\frac{r^k-1}{r-1}
+       -11000p\,\frac{\sqrt5\,r^k}{1-r/\sqrt2}\\
+ &\ge 90000p(r^k-1)-85000p\,r^k\ \ge -85000p .
+\end{align*}
+Moreover $\sum_j w_js_j<0.021$ and $\sum_j w_j\sqrt{s_j}<0.35$. Thus the absolute sum of the $w_j h_{F_{s_j}}(t)$ is below $3850p$. The other term of \eqref{eq:resid} contributes at most $2000t\sum_j w_j\,100s_j\le4200t$ in absolute value.
+
+Use weights $w_j/Z_n$ for the unnormalized laws built so far. Let $\bar P,\bar S$ be their coincidence and signed totals, and set $\lambda=45000/Z_n$. Add a perfect-Bob branch of mass $M=100000/Z_n$ with signed response
+\[
+ h(t)=h_{\bar P u-\bar S}(t)+2\lambda t.
+\]
+The bounds just proved give $0\le h(t)\le M$ for $0\le t\le1$, since $85000+4200<90000$ and $3850+4200+90000<100000$. For a uniform $w$, Alice clicks with probability $|h(x\cdot w)|/M$ and on a click returns $\sgn(x\cdot w)$. Bob always returns $\sgn(y\cdot w)$ in the reversed convention. Its signed contribution at $u=1$ is $\lambda$, which is also its constant coincidence rate. The new totals are exactly $P=\bar P+\lambda\ge p$ and $P u$.
+
+\subsection{Normalization and independent losses}
+The total mass $T$ satisfies $T\le1+101000/Z_n$ by the mass bound of Section~\ref{sec:caprepair}. If Bob is perfect, dividing by $T$ yields efficiency $P/T$ for Alice. In the equal case exchange the parties at random and write $S$ for either resulting single. Then
+\[
+ S\le\eta+101000/Z_n,\qquad
+ \gamma=T-2S+P\le (1-\eta)^2+300/Z_n .
+\]
+Indeed deletion adds at most $171p s^2$ to the double misses at a scale. Only the coincidence repair can add more, at most $4d/m=12800s$. Sum these bounds with $w_j/Z_n$.
+
+Set $t=\eta/(1+202000/Z_n)$. We have $t\le P/S$ since $\eta\ge1/2$. Also $\sqrt\gamma\le 1-\eta+1500/Z_n$ since $1-\eta\ge0.1$, so $t\sqrt{\gamma/P}\le 1-t$. Scale the measure by $t^2/P$ and add $t-S t^2/P$ mass of solo clicks on each side. Total mass is $2t-t^2+\gamma t^2/P\le1$. Fill with silence and symmetrize signs. This proves \eqref{eq:netrate} for all nine cells. \hfill$\square$
+

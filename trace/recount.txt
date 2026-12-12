@@ -1,0 +1,13 @@
+Covered 14348907 words on 15 axes with 120714 disjoint classes.
+Covered 43046721 words on 16 axes with 366333 disjoint classes.
+Square on 31 labels. Candidate prefixes 489, 1279.
+Checked 6608276 expanded pairs, 72 at the bound. Maximum 201837537501376.
+One perfect on 5940 labels. Candidate prefixes 331, 1609.
+Checked 2377436 expanded pairs, 1 at the bound. Maximum 59999999999994.
+Extended on 7680 labels. Candidate prefixes 1944, 3566.
+Checked 54285722 expanded pairs, 1 at the bound. Maximum 23687403600.
+One perfect square on 31 labels. Candidate prefixes 69, 116.
+Checked 98480 expanded pairs, 76 at the bound. Maximum 9702.
+Compact on 300 labels. Candidate prefixes 949, 1689.
+Checked 19231540 expanded pairs, 1 at the bound. Maximum 113968.
+RECOUNT PASSED

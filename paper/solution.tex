@@ -1,0 +1,614 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=22mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scale=.95]{sourcesanspro}
+\usepackage[scaled=.89]{inconsolata}
+\usepackage{booktabs,tabularx,array,microtype,graphicx,xcolor,fancyhdr,titlesec,enumitem}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{ink}{HTML}{122C3B}
+\definecolor{teal}{HTML}{006D67}
+\definecolor{brick}{HTML}{A83E23}
+\definecolor{muted}{HTML}{4B6371}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{hair}{HTML}{AFC6C8}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Loss thresholds for a spin singlet with independent detector failures},
+pdfsubject={Physics Commons PC-852. Partial results for all directions and sharp restricted tests.},
+pdfauthor={Yi Tang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus .7pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.16}
+\setlist{leftmargin=1.7em,itemsep=3pt,topsep=3pt,parsep=0pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\allowdisplaybreaks[1]
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal} PC-852\hspace{10pt}\textcolor{hair}{\textbar}\hspace{10pt}\textcolor{muted}{QUANTUM FOUNDATIONS}}
+\fancyhead[R]{\sffamily\small\color{muted} Independent detector loss}
+\fancyfoot[L]{\sffamily\small\color{muted}Research draft\hspace{9pt}\textcolor{hair}{\textbar}\hspace{9pt}12 December 2026}
+\fancyfoot[R]{\sffamily\small\color{muted}PC-852\hspace{9pt}\textcolor{hair}{\textbar}\hspace{9pt}\textbf{\thepage}}
+\renewcommand{\headrule}{\color{hair}\hrule height .5pt}
+\titleformat{\section}{\sffamily\bfseries\fontsize{20}{22}\selectfont\color{ink}}{\textcolor{teal}{\thesection}}{.55em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{8pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\newcommand{\key}[1]{\textcolor{ink}{\sffamily\bfseries #1}}
+\newcommand{\code}[1]{\textcolor{teal}{\texttt{#1}}}
+\newcommand{\one}{\eta_{\mathrm{one}}^\star}
+\newcommand{\eqeff}{\eta_{\mathrm{equal}}^\star}
+\newcommand{\rr}{\mathbb{R}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sphere}{\mathbb{S}^2}
+\newcommand{\pol}{\mathcal{P}}
+\newcommand{\clip}[1]{\left[#1\right]_+}
+\newcommand{\blankline}{\par\vspace{3pt}}
+\newcommand{\band}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\input{numbers}
+\begin{document}
+\color{ink}
+\raggedbottom
+\pdfbookmark[1]{Results}{results}
+{\sffamily\bfseries\fontsize{27}{30}\selectfont
+Loss thresholds for a spin singlet\\[1pt]with independent detector failures\par}
+\vspace{2pt}
+{\large\sffamily\color{muted}Bounds for all directions and exact thresholds on restricted menus\par}
+\vspace{7pt}
+How often can a detector fail before shared randomness can reproduce all the data from a singlet? A failure is itself an observed outcome. The target specifies its frequency, its coincidences with all other outcomes and the spin correlations. A local model has to get all nine probabilities right for every pair of directions.
+
+\band{\key{Main result.} For a source emitting one singlet on each trial, the unrestricted critical efficiencies of Physics Commons problem PC-852 \cite{task} obey
+\[
+\begin{aligned}
+\lowone &\ \le\ \one &&< 0.624395630124,\\
+\lowequal &\ \le\ \eqeff &&< 0.799219899955 .
+\end{aligned}
+\]
+The lower endpoints displayed here are rounded down. Both gaps remain open.}
+\begin{center}
+\includegraphics[width=\linewidth]{intervals.pdf}
+\end{center}
+\vspace{-5pt}
+{\small\color{muted}Both panels use the same efficiency scale. Reference intervals use Pirinen's local models \cite{pirinen}, Titov's one-perfect-detector test \cite{titov} and the equal-efficiency test of Massar et al.\ \cite{massar}. Bar lengths show how much of each threshold interval remains unresolved. Percentages in the figure are rounded to the nearest 0.01 percentage point.\par}
+\subsection{What establishes each endpoint}
+\key{Existence.} The shared variable includes a random spatial rotation. Nonzonal branches have sign boundaries that change with longitude. Cancelling the higher spherical harmonics recovers the singlet kernel exactly. In the two-loss model a second cancellation also removes every nonconstant coincidence harmonic.
+
+\key{Exclusion.} Integer Bell functionals give upper bounds. Enumerating ternary assignments on two blocks of axes proves their classical maxima. Integer square-root bounds then locate the violation thresholds.
+
+\key{A strict separation.} The direct model beats the best possible exchange of roles and shared silence, even if the true one-perfect optimum is used. Section~\ref{sec:exchange} proves $\eqeff>2\one/(1+\one)$.
+
+\key{Both thresholds on 31 common axes.} The exact optima are $0.6315990315938674\ldots$ for perfect Bob and $0.8021016540979656\ldots$ for equal efficiencies. Adding at most 60 axes on Bob's side rules out locality at $80\%$ on each arm (Sections~\ref{sec:finite}--\ref{sec:shortbell}).
+
+\key{An exact result with continuous Bob settings.} Restrict Alice to the three coordinate axes and the four body diagonals of a cube. With Bob free to choose any direction, the thresholds are $0.6373835250256637\ldots$ for perfect Bob and $0.8145295059949941\ldots$ for equal efficiencies. Appendix~\ref{sec:seven} gives the exact formulas and matching models.
+\vfill
+{\small\sffamily\color{muted}Yi Tang \enspace\textbar\enspace Beijing Normal University \hfill Prepared with OpenAI Codex (GPT-6)}
+
+\clearpage
+\section{What the detectors must reproduce}\label{sec:table}
+Let $a,b$ be the two efficiencies. Write $A$ for Alice's output and $B$ for \emph{minus} Bob's physical spin output, leaving a miss equal to zero. This convention turns the singlet anticorrelation into a positive scalar product. For any directions $x,y\in\sphere$, put $u=x\cdot y$. In physical output labels $i,j=\pm1$, the target is
+\[
+\begin{array}{ll}
+\Pr(i,j)=ab(1-ij u)/4, & \Pr(i,0)=a(1-b)/2,\\
+\Pr(0,j)=(1-a)b/2, & \Pr(0,0)=(1-a)(1-b).
+\end{array}
+\]
+The loss events must be independent in the observed distribution. Their conditional probabilities may vary with the shared variable. All trials are retained.
+
+\subsection{Reduction to four moments}
+A shared fair sign, independent of all other variables, leaves the target invariant when it multiplies both outputs. With this symmetry it suffices to realize
+\begin{equation}\label{eq:four}
+\EE |A|=a,\qquad \EE |B|=b,\qquad
+\EE |A||B|=ab,\qquad \EE AB=ab\,u.
+\end{equation}
+Indeed the shared sign gives equal probabilities to outcomes related by simultaneous reversal. The sum and difference of the two double-click sign classes are $ab$ and $ab\,u$ in the reversed convention. The single-click and silent probabilities follow by subtraction. This also proves that all odd mixed moments that could bias the table vanish.
+
+For the upper bounds the four moments are necessary for any model, even without imposing the sign symmetrization. On a finite set of settings we may sample all local responses in advance, conditionally independently at each site and setting given the shared variable. Thus a linear functional of the data is bounded by its largest score on deterministic words in $\{-1,0,1\}$.
+
+\subsection{A convenient normalization for constructions}
+Use an unnormalized finite measure on local strategies, of mass $T$. Suppose the integrals of $|A|,|B|,|A||B|,AB$ in that order are
+\begin{equation}\label{eq:tuple}
+U,\quad V,\quad 1,\quad u .
+\end{equation}
+These identities hold simultaneously at every pair of settings. Mixtures preserve the last two entries when their coefficients sum to one.
+
+\begin{itemize}
+\item If $(U,V,T)=(1,C,C)$, division by $C$ gives $(a,b)=(1/C,1)$.
+\item Averaging the measure with its party exchange gives singles $(U+V)/2$ and leaves $T$ fixed. Put $D=U+V$. If $4T\le D^2$, multiply the measure by $4/D^2$ and put the remaining probability on joint silence. This gives $a=b=2/D$.
+\end{itemize}
+In particular the one-perfect construction yields equal efficiency $2/(1+C)$ by the role exchange of Gisin and Gisin \cite{gg}. The direct construction below improves that value. Independent local thinning of clicks reaches all smaller efficiencies on either arm.
+
+\band{\key{Why the silence matters.} Swapping the two roles alone gives the right relative frequency of joint and individual clicks, but generally the wrong overall normalization. The silent branch restores the product $ab$ in \eqref{eq:four}.}
+
+\clearpage
+\section{A rotating family of local responses}\label{sec:branch}
+Take the spherical area measure of total mass one. Use latitude coordinate $t=z\in[-1,1]$ and longitude $\varphi$. In these coordinates the measure is $\dd t\,\dd\varphi/(4\pi)$. Choose an odd positive integer $m$, a rational $0\le p<1$, and define
+\[
+ r=\frac{2p}{1+p^2},\quad s=\frac{1-p^2}{1+p^2},\quad
+ \lambda=\frac{r}{s^m},\quad w=(1-t^2)^{m/2},\quad \alpha=m\varphi .
+\]
+The sign boundary, its sign and the signed response are
+\begin{equation}\label{eq:boundary}
+f=t-\lambda w\cos\alpha,\qquad g=\sgn f,\qquad h=f S .
+\end{equation}
+Take $\sgn 0=1$. The value on the boundary has area zero. The special case $p=0$ gives $f=t$. The multipliers $S$ and $E$ are even under the antipodal map. Each has the form
+\begin{equation}\label{eq:poly}
+F(t,\alpha)=\sum_{k\ge0}F_k(t)\,w^k\cos(k\alpha),\qquad
+F_k(-t)=(-1)^kF_k(t),
+\end{equation}
+with finitely many rational polynomials. Since $w^k\cos(k\alpha)$ is the real part of $(x_1+\mathrm{i}x_2)^{mk}$, the formula is a polynomial on the sphere and is well defined at the poles. A term has degree at most $\deg F_k+mk$. The polynomial $h$ is odd. A branch of mass $c>0$ must satisfy
+\begin{equation}\label{eq:caps}
+ S\ge0,\qquad -c\le h\le c,\qquad 0\le E\le1 .
+\end{equation}
+
+\subsection{Local sampling rule}
+The hidden variable specifies the branch and a Haar-uniform $R\in SO(3)$ independent of the settings. A fair common sign $\sigma$ is drawn once. At each detector a private uniform random number implements the indicated probability.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Site & Probability of a click & Physical output on a click\\
+\midrule
+Alice & $|h(Rx)|/c$ & $\sigma\,g(Rx)$\\
+Bob & $E(Ry)$ & $-\sigma\,g(Ry)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Set $\mathcal K(F,H)(u)=\EE_R F(Rx)H(Ry)$. Multiplying by the branch mass $c$, the contribution to \eqref{eq:tuple} is
+\begin{equation}\label{eq:br}
+ \int |h|,\qquad c\int E,\qquad
+ \mathcal K(E,gh)(u),\qquad \mathcal K(h,gE)(u).
+\end{equation}
+Here $gh=|h|$ and $\mathcal K$ is symmetric in its two functions. At $u=1$ the two kernels agree pointwise in the rotation. This identity will fix the constant coincidence coefficient for free.
+
+\subsection{Finite data for a continuous response}
+In each JSON branch, \code{m} is $m$, \code{k} is $p$, and \code{cap} is $c$. Row $k$ of \code{S} or \code{E} lists the coefficients of $F_k$ from the constant upwards, divided by the file's positive \code{denominator}. With a perfect Bob, $E\equiv1$ is implicit. The extra zonal responses are defined by exact identities below.
+
+
+\clearpage
+\section{How rotation gives exact coefficients}\label{sec:harmonic}
+Let $P_\ell$ be the Legendre polynomial with $P_\ell(1)=1$ and let $D_{\ell d}$ denote its $d$th \emph{ordinary} derivative. For real spherical harmonics $Y_{\ell j}$ orthonormal for normalized area,
+\begin{equation}\label{eq:twirl}
+ \mathcal K(F,H)(u)=
+ \sum_{\ell=0}^{L} P_\ell(u)
+ \sum_j \avg{F Y_{\ell j}}\avg{H Y_{\ell j}}
+\end{equation}
+when $F$ is a spherical polynomial of degree at most $L$ and $H$ is bounded measurable. Angle brackets integrate over the sphere. A nonpolynomial sign on the second side causes no truncation error.
+
+\key{Proof.} Expand $F$ in its finite spherical harmonic decomposition. For fixed $Ry=z$, the conditional point $Rx$ is uniform on the circle whose scalar product with $z$ equals $u$. Azimuthally averaging a degree-$\ell$ harmonic about $z$ preserves its Laplace eigenvalue and leaves the unique regular zonal solution of Legendre's equation up to a factor. Evaluation at $u=1$ fixes it to $P_\ell(u)Y_{\ell j}(z)$. Integrate against $H(z)$. The degenerate circles at $\pm1$ obey the same formula by parity. \hfill$\square$
+
+\subsection{Reduction to one-dimensional polynomial moments}
+For a branch of frequency $m$, write
+\[
+ \gamma_j(t)=\frac1{2\pi}\int_0^{2\pi}g(t,\alpha)\cos(j\alpha)\dd\alpha,\qquad
+ I_j[p]=\int_0^1 p(t)w^j\gamma_j(t)\dd t .
+\]
+We want the coefficient of $P_\ell(u)$ in $\mathcal K(F,gH)$, where $F,H$ are polynomials of opposite parity. Use \eqref{eq:poly} for their cosine expansions, with the parity of $F_k,H_k$ adjusted for odd polynomials. Only degrees of the same parity as $F$ occur. For $d=mk\le\ell$ put
+\begin{align}
+ F_{\ell k}^{\circ}
+   &=\int_0^1 D_{\ell d}(t) F_k(t)(1-t^2)^d\dd t ,\label{eq:FC}\\
+ G_{\ell k}^{\circ}
+   &=\frac12\sum_j \left(
+ I_{|k-j|}\!\left[D_{\ell d}(t)H_j(t)\,(1-t^2)^{m\min(k,j)}\right]
+ +I_{k+j}\!\left[D_{\ell d}(t)H_j(t)\right]\right).\label{eq:GC}
+\end{align}
+The factor $(1-t^2)^{m\min(k,j)}$ supplies the excess radial power in the difference mode. The desired coefficient is
+\begin{equation}\label{eq:coef}
+ \sum_{k:\,mk\le\ell}
+ \frac{(2\ell+1)(\ell-mk)!}{(\ell+mk)!}\,F_{\ell k}^{\circ}G_{\ell k}^{\circ}.
+\end{equation}
+Indeed only cosine modes with order a multiple of $m$ contribute. The relevant real harmonics are $D_{\ell d}(t)w^k\cos(k\alpha)$ times the square root of the prefactor in \eqref{eq:coef}, and times $\sqrt2$ when $k>0$. The two factors $\sqrt2$ cancel the cosine-square average $1/2$ in \eqref{eq:FC}. Parity reduces each latitude integral to $[0,1]$. The cosine product identity gives \eqref{eq:GC}. The product of the two derivatives' conventional phase signs is one.
+
+\clearpage
+\section{Cancelling the unwanted modes}\label{sec:correct}
+For the ordinary branches let $u_\ell$ be the sum of the signed coefficients from $\mathcal K(h,gE)$ and $v_j$ the sum of coincidence coefficients from $\mathcal K(E,gh)$. Subscripts here are actual degrees. The former live in odd degrees at most $L$, the latter in even degrees at most $J$. Define
+\[
+ d_\ell=\int_0^1 P_\ell(t)\dd t \quad(\ell\text{ odd}),\qquad
+ q_j=\int_0^1 tP_j(t)\dd t\quad(j\text{ even},\ j\ge2).
+\]
+Every divisor used below is checked nonzero by integrating the exact polynomial.
+
+\subsection{The coincidence correction}
+For a perfect Bob take $b_0=0$ and omit this step. For the direct two-loss model put
+\[
+ \beta_j=-v_j/q_j,\qquad b_0\ge\sum_{\text{even }j\ge2}|\beta_j|,\qquad b_0>0 .
+\]
+Use a branch of mass $2b_0$ with $g=\sgn t$, $h=2b_0t$ and
+\begin{equation}\label{eq:reserve}
+ E(t)=\frac{b_0+\sum_{\mathrm{even}\ j\ge2}\beta_jP_j(t)}{2b_0}.
+\end{equation}
+The bound $|P_j(t)|\le1$ on the interval follows, for example, by Cauchy--Schwarz applied to \eqref{eq:twirl} with the same degree-$j$ harmonic on both sides. Hence $E\in[0,1]$. This branch contributes $\beta_j q_j$ to every nonconstant coincidence coefficient. Its signed kernel has only degree one because $h$ is linear. The signed coefficient equals the corrected branch's coincidence kernel at $u=1$, including all of its even contributions.
+\begin{equation}\label{eq:reservefirst}
+ z=b_0/2+\sum_{j\ge2,\ \mathrm{even}}\beta_j q_j
+   = b_0/2-\sum_{j\ge2,\ \mathrm{even}}v_j .
+\end{equation}
+
+\subsection{The signed correction}
+Take a branch with $g=\sgn t$, $E=1$, mass $c_0$, and
+\begin{equation}\label{eq:h0}
+ h_0(t)=\sum_{\ell\le L,\ \mathrm{odd}}
+  \frac{(1-z)\mathbf 1_{\ell=1}-u_\ell}{d_\ell}\,P_\ell(t).
+\end{equation}
+Here $z=0$ when there is no coincidence correction. The integrals define $h_0$ exactly. The verifier proves $0\le h_0(t)\le c_0$ for $0\le t\le1$. By \eqref{eq:coef}, the combined signed kernel is now $u$. All nonconstant coincidence coefficients vanish. The constant must be one because the two kernels agree at $u=1$.
+
+The singles and masses of the two added branches are $(b_0,b_0,2b_0)$ and $(\int_0^1 h_0,c_0,c_0)$. Together with \eqref{eq:br} these give the exact $U,V,T$ of \eqref{eq:tuple}. If Bob always clicks, $U=1$ and $V=T=\sum c_i=C$.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{wave.pdf}
+\end{center}
+\vspace{-4pt}
+{\small\color{muted}The degree-nine branch in Section~\ref{sec:short} in longitude and height $t$. Teal denotes positive and rust negative. On the right the depth of color represents the click probability $|h|/c$. Its zeros allow the continuous signed response to follow a discontinuous sign rule.\par}
+
+
+\clearpage
+\section{Rigorous integration of the sign}\label{sec:integral}
+The only nonpolynomial factors in \eqref{eq:coef} occur in $I_j$. For $r=0$ we have $\gamma_0=1$ and $\gamma_j=0$ for $j>0$ on the positive half-axis. Otherwise $t/(\lambda w)$ increases from zero to one on $[0,r]$. There put $\theta=\arccos(t/(\lambda w))$. The angular set where $g=-1$ is $(-\theta,\theta)$ modulo $2\pi$, so
+\[
+ \gamma_0=1-2\theta/\pi,\qquad \gamma_k=-2\sin(k\theta)/(\pi k)\quad(k>0).
+\]
+For $t>r$ only $\gamma_0=1$ survives. Substitute $t=r z$, $v=z^2$, $b=r^2$, and set
+\begin{align*}
+ Q(v)&=\frac{(1-bv)^m-(1-b)^m v}{1-v}\\
+     &=(1-b)^m+b\sum_{j=0}^{m-1}(1-bv)^{m-1-j}(1-b)^j .
+\end{align*}
+This polynomial is nonincreasing from one to $q=Q(1)=(1-b)^{m-1}(1+(m-1)b)>0$. In particular $\lambda^2 w^2-t^2=\lambda^2(1-v)Q(v)$.
+
+Define $\mathcal E[F]=\frac2\pi\int_0^1F(z^2)\dd z/\sqrt{1-z^2}$. For the zero mode take $J(t)=\int_0^t p(s)\dd s$. Integration by parts is legitimate since the endpoint singularity is integrable and $J(0)=\theta(r)=0$. The derivative is
+\[
+ -\theta'(t)=\frac{1+(m-1)t^2}{(1-t^2)\sqrt{\lambda^2w^2-t^2}} .
+\]
+Consequently
+\begin{equation}\label{eq:i0}
+ I_0[p]=J(1)-\frac r\lambda\mathcal E\!\left[
+ \frac{J(rz)(1+(m-1)bv)}{(1-bv)\sqrt{Q(v)}}\right].
+\end{equation}
+For $k>0$ use $\sin(k\theta)=\sin\theta\,U_{k-1}(\cos\theta)$ with the Chebyshev polynomial of the second kind. The factor $w^{k-1}$ clears the powers in its denominator. Set
+\[
+ A_k(t)=\sum_{j=0}^{\lfloor(k-1)/2\rfloor}
+ (-1)^j\binom{k-1-j}{j}(2t/\lambda)^{k-1-2j}(1-t^2)^{mj}.
+\]
+Then
+\begin{equation}\label{eq:ik}
+ I_k[p]=-\frac r k\mathcal E\!\left[p(rz)A_k(rz)(1-v)\sqrt{Q(v)}\right].
+\end{equation}
+All products in these expectations are even in $z$ for the parities used. Multiplying numerator and denominator of the last integrand by $(1-bv)\sqrt{Q(v)}$ reduces both formulas to rational combinations of
+\[
+ K_i=\mathcal E\!\left[\frac{v^i}{(1-bv)\sqrt{Q(v)}}\right].
+\]
+These identities are also used for the special case $E=1$. One implementation multiplies the polynomials first. A second one contracts the monomial moments with the response coefficients first.
+
+\clearpage
+\section{Arithmetic that covers the whole sphere}\label{sec:arith}
+\subsection{Closing the integration error}
+Write $Z=1-Q$. Truncate the positive expansions at lengths $P,R$ respectively,
+\[
+ (1-Z)^{-1/2}\approx\sum_{i=0}^{P-1}\binom{2i}i(Z/4)^i,\qquad
+ (1-bv)^{-1}\approx\sum_{j=0}^{R-1}(bv)^j .
+\]
+Since $\binom{2i}i/4^i\le1$, the product underestimates the exact kernel by at most $((1-q)^P+b^R)/(q(1-b))$ on the full interval. The code chooses both powers at most $q(1-b)/(2\cdot10^d)$ for its working precision $d$.
+
+The first polynomial is built by the backward recursion $B_{P-1}=1$,
+$B_j=1+\frac{2j+1}{2j+2} Z B_{j+1}$. Each coefficient is rounded down to a multiple of $1/N$. For $W=1+(P-1)\deg Q$, choose $N>W10^d/(q(1-b))$. On $[0,1]$ a rounding decreases the polynomial by at most $W/N$. Later steps propagate this error by factors at most $1-q$. Even after multiplication by the second series the total rounding contribution is below $10^{-d}$.
+
+The remaining integration uses the exact identity $\mathcal E[v^j]=\binom{2j}j/4^j$, obtained by the substitution $z=\sin\psi$ and the usual even-sine recursion. One last downward floor therefore gives $K_i\in[k_i,k_i+3\cdot10^{-d}]$. Signed linear combinations use both endpoints. All other enclosures are rational and outward. Exact cancellation uses \eqref{eq:reserve}--\eqref{eq:h0}, irrespective of interval widths.
+
+\subsection{Proving the pointwise bounds}
+By parity we only need $t\ge0$, with the full range of longitude. Make the substitution
+\[
+ t=\frac{2x}{1+x^2},\qquad \sqrt{1-t^2}=\frac{1-x^2}{1+x^2},\qquad
+ \cos\alpha=2y-1,\qquad 0\le x,y\le1.
+\]
+After multiplication by $(1+x^2)^D$, a term $t^i w^k\cos(k\alpha)$ becomes
+\[
+ 2^ix^i(1-x^2)^{mk}(1+x^2)^{D-i-mk}\,T_k(2y-1),
+\]
+where $D\ge i+mk$ and $T_k$ is the Chebyshev polynomial of the first kind. To test $S,c\pm h,E,1-E$, convert the power coefficients to the tensor Bernstein basis. In one variable of degree $n$ the conversion is $b_i=\sum_{j\le i}a_j\binom{i}j/\binom{n}j$. Nonnegative coefficients suffice since the basis is nonnegative. Subdivide unresolved boxes at the midpoint by de Casteljau's algorithm.
+
+The slow path keeps exact integers up to a common positive factor. The faster path first substitutes $x=7z/(10-3z)$ and clears the positive denominator, multiplying column $j$ by $7^j10^{n-j}$. It scales by one positive factor, floors to integers of magnitude at most $2^{108}$ and rounds all subsequent midpoint averages down. Thus every accepted coefficient is a lower bound. For $h_0=tP(t^2)$ use lower endpoints for $P$ on $[0,1]$ and upper endpoints of $h_0$ to bound $c_0-h_0$.
+
+\clearpage
+\section{A short certificate and the larger models}\label{sec:short}
+\subsection{An explicit two-branch example}
+Set $m=3$, $p=1/10$, $r=20/101$, $\lambda=204020/970299$. With $w=(1-t^2)^{3/2}$ and $\alpha=3\varphi$, take
+\begin{align*}
+20 S={}&8+24t^2-19t^4+2t^6\\
+       &+57t(1-t^2)w\cos\alpha+6w^2\cos(2\alpha),\\
+ h={}&(t-\lambda w\cos\alpha)S,\qquad E=1.
+\end{align*}
+Use mass $753/1000$ here and $1047/1000$ in the correcting branch \eqref{eq:h0}, with $z=0$. The largest signed degree is nine. The following checks use exact rational enclosures. Each decimal is a lower endpoint with the upper endpoint obtained by adding $10^{-12}$.
+\begin{center}
+\begin{tabular}{@{}r rr@{}}
+\toprule
+$\ell$& $u_\ell$ in the Legendre basis & coefficient of $t^\ell$ in $h_0$\\
+\midrule
+1 & $ 0.349297504381$ & $ 1.207873979776$\\
+3 & $-0.028869433577$ & $ 2.488134866999$\\
+5 & $ 0.007301972384$ & $-5.657641694904$\\
+7 & $ 0.003771092091$ & $ 3.383057988058$\\
+9 & $ 0.000108043174$ & $-0.375218511176$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The unscaled Bernstein check takes 10 terminal rectangles for $S$, two for $c-h$ and one for $c+h$. It takes one interval for $h_0/t$ and four for $c_0-h_0$. This proves a total mass of $9/5$ with first single integral one. Thus this small example alone realizes $5/9$ with one perfect detector and $5/7$ at equal efficiencies. Run \code{python3 -I -B verify.py --part example} to reproduce it without a compiler.
+
+\subsection{Numerical size of the exact constructions}
+\input{models}
+The residual branch in the two-loss model uses $b_0=\reserveval$. Its mass and both individual rates are included in the summary. In particular $D^2/4-T>\silentmargin$ before normalizing. The final local model uses one shared rotation, one shared sign and independent private coins. The table of rational polynomials is fixed once, before any settings are chosen.
+
+\key{How the coefficients were found.} For fixed $g,E$, both harmonic kernels and the sign and cap conditions are linear in $S$ and the mass. Fixing a normalized first response instead permits a linear update of the weighted second response. Alternating these searches with extra constraints near numerical extrema produced candidates. They were rounded to rational data and corrected analytically. Neither grid feasibility nor optimization software is used to validate an endpoint.
+
+
+\clearpage
+\input{three}
+\clearpage
+\section{A common geometry for five Bell tests}\label{sec:axes}
+Put $\phi=(1+\sqrt5)/2$ and $d=\phi-1$. Use the line through each listed vector, with either orientation, and normalize to unit length. Include cyclic coordinate permutations and all sign choices. Remove duplicates as unoriented lines.
+\begin{center}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Block & Icosahedral axes & Generators & Count\\
+\midrule
+$\mathcal A$ & opposite edges & $(0,0,2)$,\quad $(d,\phi,1)$ &15\\
+$\mathcal B$ & opposite vertices & $(0,1,\phi)$ &6\\
+$\mathcal C$ & opposite faces & $(1,1,1)$,\quad $(0,\phi,d)$ &10\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $X$ have the resulting unit rows $x_i^T$. The order and orientations for the certificates are specified by \code{raw\_vectors()} in \code{geometry.py}. Changing orientation amounts to changing the sign of a local output. The two listed signed permutations generate a group $G$ of order 60 preserving the raw Gram matrix and the three blocks. This is checked in $\mathbb Z[\phi]$ using $\phi^2=\phi+1$. It follows that $\norm{X^Tgv}=\norm{X^Tv}$ for each $g\in G$.
+
+\subsection{A column orbit gives Bob's settings}
+For an integer vector $v\in\mathbb Z^{31}$ let $z=X^Tv$. If $z\ne0$, direct Bob's analyzer along $z/\norm z$. The singlet score of $\sum_i v_i\EE A_i B$ is then $ab\norm z$. A general seed also carries a click vector $d'\in\mathbb Z^{31}$ and a Bob marginal $q$. Use one distinct label for each pair of seed and group element, allowing repeated directions. Write $|g|$ for entrywise absolute value. With $p_i$ constant on each Alice block the score is
+\begin{align}\label{eq:Bell}
+ \mathcal B={}&\sum_i p_i\EE |A_i|+
+ \sum_{\nu,g}\Big[\sum_i (gv_\nu)_i\EE A_iB_{\nu g}\\[-3pt]
+ &\hspace{64pt}+\sum_i(|g|d'_\nu)_i\EE |A_i||B_{\nu g}|
+                    +q_\nu\EE |B_{\nu g}|\Big].\notag
+\end{align}
+Allowing independent deterministic responses at repeated labels is a valid relaxation for a Bell upper bound. The actual directions are defined exactly by $X$ and the columns. There are no freely fitted angles to round.
+
+On the target, \eqref{eq:Bell} has the form $Qab-p_Aa-p_Bb$, where
+\[
+ Q=60\sum_\nu\left(\norm{X^Tv_\nu}+\sum_i d'_{\nu i}\right),
+ \qquad p_A=-\sum_i p_i,\qquad p_B=-60\sum_\nu q_\nu .
+\]
+For an Alice word $s\in\{-1,0,1\}^{31}$, a label's field is $F=(gv)\cdot s$, $H=(|g|d')\cdot |s|+q$. Bob maximizes over its three outcomes independently, giving the exact local optimization
+\begin{equation}\label{eq:max}
+ L_{\rm loc}=\max_s\left\{p\cdot|s|+\sum_{\nu,g}\max(0,\,|F_{\nu g}|+H_{\nu g})\right\}.
+\end{equation}
+Every term treats the nonclick as an observed third outcome.
+
+\begin{center}
+\includegraphics[width=.95\linewidth]{axes.pdf}
+\end{center}
+\vspace{-5pt}
+{\small\color{muted}The colored points are visible ends of the axes on an icosahedron. Each joins an edge midpoint, vertex or face center to its opposite. A measurement uses the normalized direction from the center of the solid.\par}
+
+\clearpage
+\section{The upper endpoints}\label{sec:upper}
+\subsection{One detector perfect}
+In \code{one.json} the 99 seeds have only spin coefficients. Thus $d'=0$, $q=0$, and there are $5{,}940$ Bob labels. The maximum is the same if Bob is required to click. The integer enumeration below gives
+\[
+ L_1=59\,999\,999\,999\,994,\qquad p_A=72\,236\,607\,487\,005 .
+\]
+For $b=1$ the score is $(Q_1-p_A)a$. Rational interval evaluation gives
+\[
+ 96\,092\,921\,066\,864.1355974277529259
+ \le Q_1-p_A \le
+ 96\,092\,921\,066\,864.1355974277529261 .
+\]
+The resulting upper bound $\rho_1=L_1/(Q_1-p_A)$ therefore satisfies
+\[
+ 0.62439563012393312428\le\rho_1\le0.62439563012393312429.
+\]
+This construction uses the one-sided spin-column principle of Titov \cite{titov}, with a different menu and a new integer functional.
+
+\subsection{Equal detectors, extended Bob menu}
+In \code{extended.json} each of 128 rows contains $v$ and $d'$ in that order, followed by $q$ and a number used only for splitting the computation. The $7{,}680$ labels include genuine click and marginal terms. The parameters are
+\begin{align*}
+ L_2&=23\,687\,403\,600, & p_A&=20\,468\,361\,072, &p_B&=20\,545\,003\,620,
+\end{align*}
+\[
+ 88\,400\,601\,766.7407181430149639
+ \le Q_2\le
+ 88\,400\,601\,766.7407181430149640.
+\]
+Writing $p=p_A+p_B$, the positive root of $Q_2\eta^2-p\eta=L_2$ is
+\[
+ \rho_2=\frac{p+\sqrt{p^2+4Q_2 L_2}}{2Q_2}
+ \in[0.79921989995486468113,\ 0.79921989995486468114] .
+\]
+The other root is negative. Every efficiency strictly above $\rho_2$ violates the local bound. In particular setting both efficiencies to $4/5$ suffices. Equality of the score with its local bound alone gives no existence statement.
+
+\subsection{Reconstructing the numbers}
+Each component of a normalized axis is an element of $\mathbb Q(\sqrt5)$ divided by the square root of a positive element of that field. For a nonnegative rational $t$ and scale $s=10^{70}$ take $n=\lfloor\sqrt{\lfloor s^2t\rfloor}\rfloor$ by integer square root. Then $n/s\le\sqrt{t}\le(n+1)/s$. The verifier encloses the normalized axes, checks every seed has nonzero image, sums the resulting norm intervals and applies these same operations to the positive roots. The checker prints maximizing words and independently reevaluates each witness as a direct sum in Python.
+
+\band{\key{A numerical check at $80\%$.} For the extended inequality the excess at $a=b=4/5$ is $16Q_2/25-4(p_A+p_B)/5-L_2$. It is positive by more than $78$ million in the integer score units.}
+
+
+\clearpage
+\section{Certifying the classical maxima}\label{sec:classical}
+For a Bob label define $\ell(b)=b F+|b| H$ at $b\in\{-1,0,1\}$. Its best score is the largest of $0,H+F,H-F$. We split Alice's word into a left block of 15 and a right block of 16. Each is a union of $G$-orbits. Split each Bob marginal into $o$ on the left and $q-o$ on the right, keeping all spin and click terms on the side of their Alice index. This gives $\ell=\ell_L+\ell_R$. Define the block bound as its Alice marginal score plus
+$\sum_{\rm labels}\max_b\ell_{\rm block}(b)$.
+
+\subsection{Which Alice words are examined?}
+A word $s$ on $k$ sites has a unique balanced ternary code $\sum_{j=0}^{k-1}s_j3^j$. Taking the absolute value quotients by simultaneous sign reversal. The code loops through all integers from $0$ to $(3^k-1)/2$ and marks the entire orbit of every unseen word, checking that every code is marked. Each block bound is invariant under $G$ and sign reversal. In the extended tests this follows by relabeling the complete orbit of every seed. For the two square tests it follows from the simultaneous signed-permutation covariance described next.
+
+The two lists have $120\,714$ and $366\,333$ representatives, respectively. Any pair of original words can be brought to two representatives with a relative operation from $G\times\{+1,-1\}$. Acting on the whole word changes neither the total score nor the two block bounds. Retaining all 120 relative choices is sufficient even in the presence of nontrivial stabilizers.
+
+\subsection{Safe elimination and exact recombination}
+The sum of the two block bounds dominates the score because Bob is allowed to choose a different answer in each block for that bound. Sort both lists in descending order. Stop considering pairs once their bound cannot improve the known score. For a surviving pair and a relative operation, subtract from the block sum the following nonnegative loss for each label,
+\[
+ \min_{b\in\{-1,0,1\}}
+ \bigl[(\max_c\ell_L(c)-\ell_L(b))+(\max_c\ell_R(c)-\ell_R(b))\bigr].
+\]
+The score can only decrease as losses are subtracted. For the spin-only test the loss reduces to $|F_L|+|F_R|-|F_L+F_R|$. For the square tests the implementation instead directly evaluates both signs of every aligned pair.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Test & Block pairs at initial cut & Exact maximum\\
+\midrule
+One perfect & $23\,366$ & $59\,999\,999\,999\,994$\\
+Equal, extended & $501\,423$ & $23\,687\,403\,600$\\
+Equal, square & $60\,729$ & $201\,837\,537\,501\,376$\\
+One perfect, square & $1\,029$ & $9\,702$\\
+Equal, compact & $181\,630$ & $113\,968$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Square counts include equality. Other counts refer to pairs strictly above the initial cuts in the files. The program requires a witness above each cut and attainment of both square bounds. Python checks the scores and absolute coefficient bounds for safe signed-integer computation. A second program, \code{recount.py}, regenerates the classes and checks the maxima with expanded per-label payoffs and an independent enumeration.
+
+\clearpage
+\section{Equal efficiencies on the common 31 axes}\label{sec:finite}
+Restrict both parties to $X$ of Section~\ref{sec:axes}. Put $a=b=\eta$. With the same output convention define
+\[
+ \mathcal B_{31}=\sum_{ij}\left(M_{ij}\EE A_iB_j+
+ N_{ij}\EE |A_i||B_j|\right)+\sum_i u_i\EE(|A_i|+|B_i|).
+\]
+The entries of \code{equal.json} specify symmetric matrices. For each representative $(i,j)$ propagate $N_{ij}$ unchanged across simultaneous permutations and transposition. Propagate $M_{ij}$ with the product of the two orientation signs. If the stabilizer can reverse that sign, $M_{ij}=0$. These rules yield $g^TMg=M$ and $|g|^TN|g|=N$. The marginal $u$ is constant on each block. The enumeration in Section~\ref{sec:classical} splits Bob's $u_j$ by $\lfloor 33u_j/100\rfloor$ and its complement.
+
+Let $L=201\,837\,537\,501\,376$, $b_*= -\sum_i u_i=192\,868\,411\,610\,446$ and $Q_*=\sum_{ij}(M_{ij}x_i\cdot x_j+N_{ij})$. The target scores $Q_*\eta^2-2b_*\eta$. The exact threshold on this menu is
+\begin{equation}\label{eq:root}
+ \rho_{31}=\frac{b_*+\sqrt{b_*^2+Q_*L}}{Q_*}
+ \in[0.80210165409796560030,\ 0.80210165409796560031] .
+\end{equation}
+Here $Q_*\in[794628308553488.77358631119866,\ 794628308553488.77358631119867]$.
+The enumeration proves the upper inequality. The next construction proves attainability.
+
+\subsection{Turning the saturating words into a probability law}
+For each of the 35 pairs $(s,t)$ in \code{mixture}, apply a uniform simultaneous signed permutation in $G$, exchange the parties with probability $1/2$ and apply a fair shared sign. Reverse the second output to get physical signs. Each listed pair saturates $L$ and has $s_it_i\ge0$ at every index. There are 39 invariant coordinates, grouped as follows.
+\begin{itemize}
+\item normalization and three sums of the two single-site click rates over the blocks,
+\item 19 sums of double-click probabilities over ordered pair classes closed under transposition,
+\item 16 signed spin sums, with orientation factors as in $M$. The other three classes have sign-reversing stabilizers and zero target inner product.
+\end{itemize}
+Within each class symmetry determines individual values from these sums. Three diagonal spin coordinates equal their corresponding double-click coordinates. Drop them and one more spin coordinate with nonzero $M_{ij}$, determined by $\mathcal B_{31}=L$. The resulting $35\times35$ integer matrix $K$ of columns of orbit sums is nonsingular by rational elimination. The \emph{exact} weights are $K^{-1}$ applied to the retained target sums at \eqref{eq:root}. Their sum is one. Interval evaluation places the least weight in $[0.00078434268115016,0.00078434268115017]$.
+
+All coordinates therefore agree exactly. A redundant interval audit covers all 961 ordered pairs. Thinning proves feasibility below $\rho_{31}$. The construction makes no assignment to a direction outside this menu.
+
+\clearpage
+\input{finite_one}
+\input{compact_bell}
+\clearpage
+\section{What follows for unequal efficiencies}\label{sec:unequal}
+The same certificates give tests at every pair $(a,b)\in(0,1]^2$. For clarity let $C$ denote the one-perfect total mass. Write $U\le V$ for the two unnormalized singles of the direct construction (exchange names if necessary), $D=U+V$ and $T$ for its mass. Set
+\[
+ x=1/b,\quad y=1/a,\quad \Delta=1+C-D>0,\quad \gamma=T-D+1\ge0 .
+\]
+The last quantity is the integrated probability of a double miss in the direct construction.
+
+\subsection{A sufficient local region}
+Set $z=\max(0,(1+C-x-y)/\Delta)$. A local law exists whenever all three inequalities below hold.
+\begin{equation}\label{eq:region}
+ z\le1,\qquad \min(x,y)\ge1+z(U-1),\qquad (x-1)(y-1)\ge z\gamma .
+\end{equation}
+To prove this, mix the direct construction with weight $z$ and the one-perfect construction with weight $1-z$, before normalization. Their single-rate sum is $D_z=1+C-z\Delta\le x+y$. By interchanging roles, the first single rate can range from $m_z=1+z(U-1)$ to $D_z-m_z$. Choose it to be $\max(m_z,D_z-y)$, which is at most $x$ and at most $D_z-m_z$ by the first two conditions. The other rate is at most $y$.
+
+Pad the singles to $x,y$ using strategies that click on just the required side with a fair sign. They add no coincidences or spin product. The resulting mass is $x+y-1+z\gamma$ by inclusion-exclusion. By the third condition this is at most $xy$. Fill any difference by silence, then divide by $xy$. The four moments become precisely \eqref{eq:four}. At $a=b=2/D$ this recovers the direct equal construction. Taking $z=0$ gives the simpler sufficient region $1/a+1/b\ge1+C$.
+
+\subsection{A sufficient nonlocal region}
+If \emph{any} of the following inequalities holds, the target is nonlocal. One may also exchange $a$ and $b$ in the first two tests.
+\begin{align*}
+ Q_1 ab-72\,236\,607\,487\,005\,a&>L_1,\\
+ Q_2 ab-20\,468\,361\,072\,a-20\,545\,003\,620\,b&>L_2,\\
+ Q_* ab-b_*(a+b)&>L .
+\end{align*}
+This is an immediate evaluation of the three Bell functionals. It is essential to distinguish the boundary of a sufficient region from an exact unrestricted threshold.
+
+\band{\key{The case of 80\% efficiency.} At $a=b=0.80$ a local model exists on the common 31 axes by thinning the law in Section~\ref{sec:finite}. At most 60 more axes for Bob exclude a local model at the same efficiencies by Section~\ref{sec:shortbell}. A finite fit can answer the restricted question while missing a measurable violation elsewhere.}
+
+
+\subsection{Computing a safe decision}
+The helper \code{region.py} evaluates rational inequalities. It rounds $U,D,\gamma$ upward and rounds each of $Q_1,Q_2,Q_*$ downward. Increasing $D$ decreases $\Delta$ and therefore only increases the required mixture fraction $z$. The two other upward roundings also make the local test more restrictive. Each downward rounding weakens the violation test. These changes can only enlarge the unclassified set.
+
+\clearpage
+\section{How the two efficiencies interact}\label{sec:slices}
+The main result concerns the diagonal $a=b$ and the outer edges $a=1$ or $b=1$. Between those slices the sufficient regions have different boundaries. For example, if Alice detects 90\% of the particles, the table below gives two cutoffs on Bob's efficiency.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{region.pdf}
+\end{center}
+{\small\color{muted}Solid curve, the local construction in \eqref{eq:region}. Dashed curve, the strongest of the three Bell exclusions at each fixed $a$, including exchange. The 80\% point lies just above the dashed curve. The plot interpolates a grid. The decisions in the table are made with exact rational comparisons.\par}
+
+\subsection{Numerical slices of the region}
+The local and exclusion tests give the following conservative cutoffs. Every entry is checked at the indicated decimal efficiency using rational bounds, and the tests extend monotonically toward the corresponding edge. The interior gap remains undetermined by these tests.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Alice $a$ & Local for $b$ at most & Nonlocal for $b$ at least\\
+\midrule
+\input slices.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+A local law at a given point can be thinned independently on both arms. Conversely, locality at a coordinatewise larger point would imply locality at a smaller one. This justifies the two directions of extrapolation used in the table. Check the values with \code{python3 -I -B region.py --table}.
+
+\clearpage
+\section{Scope, comparisons and reproduction}\label{sec:replay}
+This is a partial solution of PC-852. The lower bounds use a single law for all directions. The upper bounds require only finitely many settings. Both unrestricted gaps remain open. Appendix~\ref{sec:seven} solves both questions with seven axes for Alice. Appendices~\ref{sec:nets}--\ref{sec:multiscale} give an explicit error bound for approximation by a common dense net. Appendix~\ref{sec:two} gives an exact two-input criterion. Appendices~\ref{sec:optimum}--\ref{sec:robust} establish global optimality of the five direction choices for their respective fixed spin matrices and quantify the effect of angular errors.
+
+\subsection{Comparison with the problem and earlier submissions}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Source and scope & One perfect & Both equal\\
+\midrule
+Gisin and Gisin \cite{gg}, achievable & $1/2$ & $2/3$\\
+Pirinen \cite{pirinen}, achievable & $5000/9057$ & $10000/14057$\\
+Brunner et al.\ \cite{brunner}, exclusion threshold & $2/3$ & ---\\
+Massar et al.\ \cite{massar}, exclusion threshold & --- & $\sqrt{2/3}$\\
+Titov \cite{titov}, exclusion threshold & $0.6350920780\ldots$ & ---\\
+\midrule
+This work, achievable at least & $\lowone$ & $\lowequal$\\
+This work, strict upper bounds & $0.624395630124$ & $0.799219899955$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Pirinen's polynomial correction and Titov's use of spin columns motivated the two approaches. Damb\"ock \cite{damboeck} enclosed the one-perfect threshold of the specific $A44$ inequality around $0.6520288514$. Our larger tests use different coefficients and settings. The table compares single-copy results under the nine-cell convention. It makes no assertion about priority in unexamined literature.
+
+\key{Why a planar figure can be higher.} Larsson's $77.80\%$ construction \cite{larsson} shifts one angle at each detector. This gives correlations of the form $\cos(\varphi_A-\varphi_B)$, as in the planar comparison in \cite{gg}. On three orthogonal axes, equal inputs would force equal angles across sites. The three resulting planar vectors cannot be mutually orthogonal. PC-852 requires one law on all of $S^2$.
+
+\subsection{Replaying the checks}
+From the root of the accompanying package, the default command is
+\[
+\code{python3 -I -B -u verify.py}.
+\]
+The verifier requires Python 3.10 or later and a C++17 compiler such as Clang or GCC. It reads the local JSON files, compiles into temporary directories and uses only integer and rational arithmetic for decisions. Standard input to the enumerator is generated anew from the documented orbit data. There is no network access, optimizer or numerical library on this path.
+
+Use \code{--part example} for both short models, \code{--part seven} for both seven-axis theorems, \code{--part upper} for the five larger tests or \code{--part lower} for the continuous constructions. For an alternative all-Python calculation of the latter, add \code{--exact-boxes --direct-products}. The optional \code{audit.py} evaluates both angular integrals by Gaussian quadrature and reconstructs all nine cells on a grid. That check is diagnostic only. Use \code{--part directions} for the direction certificates and \code{--part two} for the rational examples with two Alice settings. See \code{README.md} for details.
+
+\band{\key{Open question.} A single local law reaching an exclusion threshold, or matching exclusion tests at a constructive endpoint, would close the corresponding gap. The examples with restricted settings show why a finite local fit by itself cannot certify the unrestricted lower side.}
+
+\input{exchange}
+\input{compact}
+\input{seven}
+\input{nets}
+\input{two}
+\input{optimal}
+\clearpage
+\phantomsection
+\pdfbookmark[1]{Sources and review status}{sources}
+\renewcommand{\refname}{Sources and review status}
+\begin{thebibliography}{10}
+\setlength{\itemsep}{7pt}
+\bibitem{task} E. Pirinen, \emph{Critical detection efficiencies of the spin singlet under independent detector loss}. Physics Commons PC-852, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/235}{problem statement and criteria, issue 235}. See also the \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-852}{catalog entry}.
+\bibitem{gg} N. Gisin and B. Gisin, \emph{A local hidden variable model of quantum correlation exploiting the detection loophole} (1999). \href{https://arxiv.org/abs/quant-ph/9905018}{arXiv:quant-ph/9905018}, Sec.~2. One-perfect model, exchange of roles and shared silence.
+\bibitem{pirinen} E. Pirinen, \emph{Local models for the lossy singlet}, preprint dated 4 December 2026. \href{https://github.com/eprnn/one-bit-qubit-simulation/tree/main/editions/singlet-detection-paper-v1}{Author's release and manuscript source}, Theorem 1 and Proposition 6. Used as a comparison and a starting point for the polynomial construction.
+\bibitem{massar} S. Massar, S. Pironio, J. Roland and B. Gisin, \emph{A Zoology of Bell inequalities resistant to detector inefficiency} (2002). \href{https://arxiv.org/pdf/quant-ph/0205130\#page=8}{arXiv:quant-ph/0205130}, Sec.~III C, Eqs.~(30)--(31).
+\bibitem{brunner} N. Brunner, N. Gisin, V. Scarani and C. Simon, \emph{Detection loophole in asymmetric Bell experiments} (2007). \href{https://arxiv.org/pdf/quant-ph/0702130\#page=2}{arXiv:quant-ph/0702130}, Eqs.~(4)--(5) and discussion of the singlet.
+\bibitem{titov} D. Titov, one-perfect-detector bound and a matching model for six icosahedral axes. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/305}{Physics Commons contribution 305}, \href{https://github.com/DTitovAI/physics-commons-research/blob/352f58fb14d35127609023290225b98d7b72a93b/pc-852-singlet/one-sided.typ}{archived manuscript source}. The exact six-axis threshold is used only for comparison.
+\bibitem{damboeck} J. Damb\"ock, enclosure of the threshold of $A44$ for the singlet. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/410}{Physics Commons contribution 410}. This is a comparison for a particular Bell functional.
+\bibitem{zambrini} E. Zambrini Cruzeiro, \emph{Facets and detection efficiency of prepare-and-measure correlations} (2026). \href{https://arxiv.org/pdf/2611.37926}{arXiv:2611.37926}, Eqs.~(87), (95). Related numerical constant, in a different task.
+\bibitem{ziemer} W. P. Ziemer, with contributions by M. Torres, \href{https://www.math.purdue.edu/~torresm/pubs/Modern-real-analysis.pdf}{\emph{Modern Real Analysis}}, Theorems 3.43 and 4.62. Product compactness and the extension of a probability measure from an algebra.
+\bibitem{alon} N. Alon and A. Naor, \href{https://web.math.princeton.edu/~nalon/PDFS/cutnorm3.pdf\#page=12}{\emph{Approximating the Cut-Norm via Grothendieck's Inequality}}, Lemma 4.1. Gaussian sign identity used for the product bound.
+\bibitem{branciard} C. Branciard, \emph{Detection Loophole in Bell experiments: How post-selected local correlations can look non-local} (2011). \href{https://arxiv.org/pdf/1010.1178}{arXiv:1010.1178}. Comparison for two settings at each site.
+\bibitem{larsson} J.-\AA. Larsson, \emph{Modeling the Singlet State with Local Variables} (1999). \href{https://arxiv.org/pdf/quant-ph/9901074\#page=4}{arXiv:quant-ph/9901074}, pp.~4--8. Single-angle detector patterns and the planar comparison.
+\end{thebibliography}
+\subsection{Review status}
+OpenAI Codex (GPT-6) performed the derivations, numerical search, verification and writing. The search used floating-point optimization. All proofs and replay programs are supplied for independent inspection. PC-852 is designated for expert review. The checks are local and there is no official verdict. The affiliation identifies the contributor and does not imply institutional endorsement.
+\end{document}
+

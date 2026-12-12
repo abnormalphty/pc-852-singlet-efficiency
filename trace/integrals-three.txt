@@ -1,0 +1,7 @@
+Auditing three L 19 J 0 Gauss order 240
+ branch 1 (m=3) max absolute difference 4.37e-15
+ branch 2 (m=5) max absolute difference 2.06e-16
+ direct singles 1.000000000000003 1.666666666666667, endpoint 0.600000000000000
+ maximum spin residual 6.96e-15, coincidence residual 3.11e-15
+ nine-cell maximum error 7.63e-16
+NUMERICAL CROSS-CHECK PASSED

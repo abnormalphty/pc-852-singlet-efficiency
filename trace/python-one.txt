@@ -1,0 +1,14 @@
+Bernstein mode: exact unscaled Python integers.
+Branch 1 m 3 truncations (68, 118) boxes (S, C-h, C+h) (224, 10, 8) (448, 11, 10) (13, 5, 1)
+Branch 2 m 3 truncations (81, 137) boxes (S, C-h, C+h) (281, 10, 8) (542, 11, 8) (11, 5, 2)
+Branch 3 m 3 truncations (91, 152) boxes (S, C-h, C+h) (310, 10, 8) (571, 11, 10) (13, 6, 2)
+Branch 4 m 3 truncations (108, 176) boxes (S, C-h, C+h) (418, 10, 9) (712, 11, 9) (15, 6, 2)
+Branch 5 m 5 truncations (116, 152) boxes (S, C-h, C+h) (270, 9, 7) (783, 12, 11) (9, 5, 1)
+Branch 6 m 5 truncations (144, 176) boxes (S, C-h, C+h) (408, 9, 8) (572, 11, 11) (16, 6, 2)
+Branch 7 m 5 truncations (270, 258) boxes (S, C-h, C+h) (437, 10, 8) (285, 10, 12) (54, 8, 10)
+Branch 8 m 13 truncations (377, 194) boxes (S, C-h, C+h) (362, 11, 8) (347, 12, 11) (23, 7, 8)
+Zonal lower (h/t) and upper (C-h) (24, 11) (25, 10)
+Total C = 1622986950963/1000000000000
+All-directions one-sided model 1000000000000/1622986950963 [0.61614789903680345256, 0.61614789903680345257]
+All-directions equal model 2000000000000/2622986950963 [0.76248949666551814705, 0.76248949666551814706]
+PASS

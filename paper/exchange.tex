@@ -1,0 +1,29 @@
+\clearpage
+\section{Why exchanging roles falls short}\label{sec:exchange}
+
+\band{\key{Separation.} Even the optimal all-direction model with one perfect detector cannot reach the following equal efficiency by random exchange of roles and shared silence.
+\[
+ \frac{2\one}{1+\one}<0.768772851324
+ <\frac{7693}{10000}\le\eqeff .
+\]
+The same limitation holds for a larger class of local operations on a single use of a one-perfect-detector table.}
+
+\subsection{Exactly which operations are covered}
+Write $\theta=\one$. Use shared randomness independent of the inputs to select a local one-perfect singlet table, including which party is perfect. Its lossy side has efficiency $r\le\theta$. Allow each party to choose its input direction locally and process its own returned symbol, with arbitrary additional shared or private randomness independent of the selected device. The originally lossy party must report a miss whenever its device misses. Either party may discard clicks according to its setting and observed symbol. Allow silent branches and branches with no coincidences. Internal hidden variables of the selected table are inaccessible to the processing. The question concerns a single use per trial.
+
+The exact region of target tables obtainable this way is
+\begin{equation}\label{eq:role}
+ \boxed{\quad 1/a+1/b\ \ge\ 1+1/\theta .\quad}
+\end{equation}
+
+\key{Necessity.} Fix the settings and all external randomness. Let $u,v$ be final click probabilities on the originally lossy and originally perfect sides, respectively, and $w$ their coincidence probability. The original lossy click flag is independent of the entire original perfect output by the nine-cell law. Its probability is $r$, even for the chosen input directions. A final coincidence requires this flag and a final click on the other side. Therefore
+\[
+ w\le r v,\qquad w\le u,\qquad u+v\ge(1+1/\theta)w .
+\]
+The last inequality is symmetric and also holds when $w=0$. Average over the external randomness and use the target values $a+b,ab$. This proves \eqref{eq:role}.
+
+\key{Sufficiency.} The endpoint $\theta$ is attained by Section~\ref{sec:compact}. Set $C_*=1/\theta$. Choose $1\le x_0\le 1/b$ and $1\le y_0\le 1/a$ with $x_0+y_0=1+C_*$, possible by \eqref{eq:role}. Mix the two orders of the endpoint model after scaling each to mass $C_*$. Their single integrals are $(1,C_*)$ and $(C_*,1)$, so the mixture can attain $(x_0,y_0)$. Add silence of mass $x_0y_0-C_*=(x_0-1)(y_0-1)\ge0$ and normalize by $x_0y_0$. The efficiencies are $(1/y_0,1/x_0)$. Independent thinning reaches $(a,b)$.
+
+\key{Strictness.} The one-perfect upper bound gives $\theta<h=0.624395630124$. Thus $2\theta/(1+\theta)<2h/(1+h)<0.768772851324$. The direct model in Section~\ref{sec:short} attains at least $0.7693$ after thinning. Its branches may put a loss on either arm of the same trial.
+
+\key{Size of the separation.} For $t=0.7693$ the value of $(1+1/h)t^2-2t$ exceeds $0.0010550$. On any table $(1+1/h)w-u-v\le1/h-1$ since $u,v\ge w$ and $w\le1$. Hence in any convex decomposition of this target into the class above and an arbitrary remainder, the remainder has weight greater than $0.0017538$. This quantifies a restriction on simulation methods. The target itself is local.

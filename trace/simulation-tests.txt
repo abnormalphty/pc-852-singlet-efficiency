@@ -1,0 +1,15 @@
+Checked 2 branches of example on a 1001-point spiral.
+Checked 13 branches of joint on a 1001-point spiral.
+Checked 9 branches of lower on a 1001-point spiral.
+Checked 3 branches of three on a 1001-point spiral.
+Passed five angles at efficiencies 0.555555555556, 1.000000000000
+Passed five angles at efficiencies 0.600000000000, 1.000000000000
+Passed five angles at efficiencies 0.750000000000, 0.750000000000
+Passed five angles at efficiencies 0.616147899037, 1.000000000000
+Passed five angles at efficiencies 0.769362571549, 0.769362571549
+Passed five angles at efficiencies 0.800000000000, 0.740000000000
+Passed five angles at efficiencies 0.740000000000, 0.800000000000
+Passed five angles at efficiencies 1.000000000000, 0.600000000000
+Passed five angles at efficiencies 0.300000000000, 0.550000000000
+All 1125000 trials counted. Maximum cell-frequency difference 0.00688.
+NUMERICAL SAMPLER REGRESSIONS PASSED

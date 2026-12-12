@@ -1,0 +1,16 @@
+All 31 oriented stabilizers, the three tight frames and quadratic span verified.
+one vector optimum [168329528553869.13559742775292, 168329528553869.13559742775293] s4 < 59/100 least pivot at least 76473179932.198
+extended vector optimum [100000000426.74071814301496, 100000000426.74071814301497] s4 < 29/50 least pivot at least 52587593.597
+  visibility root [0.9987767222378130, 0.9987767222378131]
+  sufficient chord radii below [0.024731333993, 0.024731333994] both, [0.049462667986, 0.049462667987] one
+compact vector optimum [458179.16540124700170, 458179.16540124700171] s4 < 29/50 least pivot at least 288.331
+  visibility root [0.9999145194626807, 0.9999145194626808]
+  sufficient chord radii below [0.006537604198, 0.006537604199] both, [0.013075208397, 0.013075208398] one
+square_one vector optimum [75709.01151947080097, 75709.01151947080098] s4 < 79/100 least pivot at least 55.379
+equal vector optimum [1406856573833285.77358631119866, 1406856573833285.77358631119867] s4 < 31/50 least pivot at least 1044825171098.107
+DIRECTION CERTIFICATES PASSED
+31 Alice axes and 91 distinct Bob axes with 31 shared.
+Expanded physical-spin data reproduce the local maximum 113968
+Four-fifths excess with normalized integer rays [25.06585679808, 25.06585679809]
+COMPACT DATA PASSED
+PASS

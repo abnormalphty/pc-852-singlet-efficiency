@@ -1,0 +1,108 @@
+\clearpage
+\section{Global optimality of the five direction choices}\label{sec:optimum}
+The Bell bounds above need only one working choice of directions. We can also certify optimality of that choice for each fixed test, without restricting alternative settings to be symmetric or even three-dimensional. This addresses the spin part of the score at fixed, independently observed detection rates.
+
+\band{\key{Theorem.} Let $V$ be the spin-coefficient matrix of any of the five tests of Section~\ref{sec:classical}, in the reversed Bob convention. Retain all column labels, including multiplicities. For the one-perfect square use the completed diagonal. Among all real unit vectors $x'_i,y'_j$, the score
+\[
+           \sum_{ij} V_{ij}\,x'_i\cdot y'_j
+\]
+is maximized at the stated directions. Their full Gram matrix is unique. This is a result for the five fixed coefficient matrices and the unit-vector model. It places no restriction on the search for other Bell inequalities.}
+
+Write $X,Y$ for the matrices with rows $x_i,y_j$ in the paper. Bob's directions are the normalized rows of $V^T X$. For the two square matrices we will verify that this agrees with $Y=X$. Put
+\[
+ \beta_j=\norm{(V^T X)_j},\quad B=\operatorname{diag}(\beta),\quad
+ H=V B^{-1}V^T,\quad
+ \alpha_i=x_i\cdot (HX)_i,\quad A=\operatorname{diag}(\alpha).
+\]
+All multipliers are positive. Their sums both equal the spin optimum $R=\sum_j\beta_j$, as will follow from the certificate. The coincidence coefficients and marginal penalties in the earlier scores are kept separate from $R$.
+
+\subsection{Stationarity without numerical tolerances}
+Every signed permutation $g$ in the group satisfies $g X=X O_g$ for some orthogonal $O_g$ since the Gram matrix is preserved and the rows span three-space. At each row $i$ there is some $g$ that fixes the oriented row and has $\operatorname{rank}(O_g-I)=2$. The code takes rows $15,2,1$ of $g X$ for $O_g$ in that order. It exhibits a minor of order two separated from zero. The fixed vector $x_i$ precludes rank three.
+
+If $M$ commutes with the group, then $g M X=M X O_g$. The preceding stabilizer forces $(MX)_i$ to be parallel to $x_i$. For a square test, simultaneous signed invariance of $V$ is checked entry by entry. It follows that $(V^T X)_j$ is parallel to $x_j$. Its scalar product with $x_j$ is checked positive, establishing $Y=X$.
+
+In the other tests the columns come in complete signed orbits of equal length within each orbit. Hence $H$ commutes with the group in all five cases, giving $H X=A X$ and $VY=AX$. The values $\alpha_i$ are constant on each of the three row orbits. For each orbit $\mathcal D$,
+\[
+ \sum_{i\in\mathcal D} x_i x_i^T=(|\mathcal D|/3) I_3 ,
+\]
+where the $x_i$ in this display are column vectors. This identity is checked before row normalization in $\mathbb Z[\phi]$. In particular $X^T A X=(R/3)I_3$.
+
+\clearpage
+\section{An interval certificate for the spectral gap}\label{sec:gapdir}
+Let $W=A^{-1/2}VB^{-1/2}$. Its first three singular values are one. The fourth is strictly smaller than the $q$ given below. Here $R$ is the spin score before click terms are added. Displayed values of $R$ are rounded down.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Test & $R$ to three decimals & $q$ & Pivot floor\\
+\midrule
+One perfect & $168329528553869.135$ & $0.59$ & $7\cdot10^{10}$\\
+Extended equal & $100000000426.740$ & $0.58$ & $5\cdot10^7$\\
+Compact equal & $458179.165$ & $0.58$ & $288$\\
+Square one perfect & $75709.011$ & $0.79$ & $55$\\
+Square equal & $1406856573833285.773$ & $0.62$ & $10^{12}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\key{Check.} Consider
+\[
+ P=\frac3R AXX^T A,\qquad S_q=q^2 A+(1-q^2)P-H.
+\]
+We have $S_q X=0$ exactly. Delete rows and columns $15,2,1$ to get a principal matrix of order 28. The checker uses rational intervals rounded outwards, with a final grid of step $10^{-48}$ at each elimination step. Starting with this principal matrix $C$, each consecutive pivot $C_{ii}$ has positive lower bound above the table's floor. For the remaining lower triangle update
+\[
+ C_{jk}\ \longleftarrow\ C_{jk}-C_{ji}\,C_{ki}/C_{ii},\qquad i<k\le j .
+\]
+This proves strict positive definiteness on the coordinate subspace with the deleted coordinates zero. Subtracting a suitable vector in $\operatorname{col}(X)$ brings every vector into that subspace and preserves the quadratic form. Thus $S_q$ is positive semidefinite with kernel exactly $\operatorname{col}(X)$. After conjugation by $A^{-1/2}$ the middle matrix becomes the orthogonal projection onto $\operatorname{col}(A^{1/2} X)$. This proves the claimed singular values since $W W^T$ acts as the identity on this space.
+
+\subsection{The optimum and its uniqueness}
+Write $Z$ for the vertical stack of $A^{1/2}X'$ and $B^{1/2}Y'$ and
+\[
+ \mathcal B=\begin{pmatrix}0&W\\W^T&0\end{pmatrix}.
+\]
+The three-dimensional eigenspace at eigenvalue one is spanned by the columns of the analogous stack at $X,Y$. All eigenvalues on its orthogonal complement are at most $q$. Since $\norm{Z}_{\mathrm F}^2=2R$, the score deficit $D'=R-\sum V_{ij} x'_i\cdot y'_j$ satisfies
+\[
+ 2D'=\operatorname{tr} Z^T(I-\mathcal B)Z
+ \ \ge\ (1-q)\min_T\big\{\norm{A^{1/2}(X'-XT)}_{\mathrm F}^2+
+ \norm{B^{1/2}(Y'-YT)}_{\mathrm F}^2\big\}.
+\]
+Thus $D'\ge0$. At equality $(X',Y')=(XT,YT)$. The coordinate rows make all diagonal entries of $TT^T$ equal to one. Each coordinate plane also has a row with two nonzero components, forcing the corresponding off-diagonal entry to vanish. Hence $TT^T=I_3$, proving uniqueness up to a common isometric embedding. \hfill$\square$
+
+\clearpage
+\section{Stability of the 80 percent tests}\label{sec:robust}
+Assume independent observed losses and let $\nu\in[0,1]$ multiply the spin correlation uniformly. This analysis concerns exact probabilities. A finite experiment would also need a statistical treatment.
+
+\subsection{A bound for simultaneous perturbations}
+Suppose $\norm{x'_i-x_i}\le e_A$ and $\norm{y'_j-y_j}\le e_B$ for every setting. The two linear terms in the expansion of the score are
+\[
+ -\tfrac12\sum_i\alpha_i\norm{x'_i-x_i}^2,\qquad
+ -\tfrac12\sum_j\beta_j\norm{y'_j-y_j}^2
+\]
+by stationarity and the unit lengths. The mixed term has magnitude at most $R e_A e_B$ by the operator norm $\norm{W}=1$ and Cauchy--Schwarz. Thus the spin score after attenuation is at least
+\[
+                      \nu R\left[1-\tfrac12(e_A+e_B)^2\right].
+\]
+Write $D_c$ for the sum of the coincidence coefficients, $b_\Sigma$ for the sum of both marginal penalties with sign reversed and $L_c$ for the local maximum. At $t=4/5$ a sufficient condition for strict violation is
+\[
+ \nu\left[1-\tfrac12(e_A+e_B)^2\right] >
+ \nu_0=\frac{(L_c+t b_\Sigma)/t^2-D_c}{R}.
+\]
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Test & $D_c$ & $\nu_0$ rounded up & Angle on each arm at $\nu=1$\\
+\midrule
+Compact & $-62040$ & $0.999914519463$ & $0.37^\circ$\\
+Extended & $-11599398660$ & $0.998776722238$ & $1.41^\circ$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each setting may err independently by up to the listed angle. Chord length is at most the angle in radians. The code uses $\pi<22/7$ and checks a strict inequality in each case. With no angular error any visibility above the corresponding rounded value suffices. For simultaneous visibility and angular errors use the joint formula.
+
+\subsection{A 31 by 91 file in physical spin labels}
+The file \code{compact-91.json} combines columns with identical coefficients up to a reversal of Bob's signs. Each integer coordinate triple is normalized to unit length. The 31 Alice triples recur as the first 31 Bob settings. The remaining 60 and all shared axes are pairwise nonparallel. Each integer ray after normalization is within $10^{-10}$ in chord distance of its nominal direction.
+
+Use the integer coefficients directly. In this file alone Bob's sign reversal is absorbed in the stored spin coefficients. For physical outcomes $U_i,V_j\in\{-1,0,1\}$ with misses recorded as zero, sum
+\[
+ \sum_{ij}\left(s_{ij}\EE[U_i V_j]+d_{ij}\EE[|U_i V_j|]\right)
+ +\sum_i p_i\EE |U_i|+\sum_j q_j\EE |V_j|.
+\]
+The bound is $113968$. Compressing the columns cannot increase it, and the same Alice word has a best reply achieving it. Interval evaluation using the actual normalized integer rays gives a singlet excess in $[25.06585679808,25.06585679809]$. Replay with \code{python3 -I -B verify.py --part directions}.

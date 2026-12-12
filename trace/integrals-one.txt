@@ -1,0 +1,18 @@
+Auditing example L 9 J 0 Gauss order 240
+ branch 1 (m=3) max absolute difference 1.25e-15
+ direct singles 1.000000000000002 1.800000000000000, endpoint 0.555555555555555
+ maximum spin residual 7.9e-15, coincidence residual 1.78e-15
+ nine-cell maximum error 9.02e-16
+Auditing lower L 203 J 0 Gauss order 240
+ branch 1 (m=3) max absolute difference 2.01e-15
+ branch 2 (m=3) max absolute difference 1.57e-15
+ branch 3 (m=3) max absolute difference 1.25e-15
+ branch 4 (m=3) max absolute difference 4.19e-16
+ branch 5 (m=5) max absolute difference 9.71e-16
+ branch 6 (m=5) max absolute difference 2.03e-16
+ branch 7 (m=5) max absolute difference 2.82e-18
+ branch 8 (m=13) max absolute difference 7.07e-18
+ direct singles 1.000000000000003 1.622986950963001, endpoint 0.616147899036803
+ maximum spin residual 6.44e-15, coincidence residual 4e-15
+ nine-cell maximum error 7.91e-16
+NUMERICAL CROSS-CHECK PASSED

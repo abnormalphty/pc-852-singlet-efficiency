@@ -1,0 +1,18 @@
+test_angular_dip (__main__.Tests.test_angular_dip) ... ok
+test_duplicate_transfer (__main__.Tests.test_duplicate_transfer) ... ok
+test_fake_equal_strategy (__main__.Tests.test_fake_equal_strategy) ... ok
+test_interior_dip (__main__.Tests.test_interior_dip) ... ok
+test_interval_operations (__main__.Tests.test_interval_operations) ... ok
+test_missing_bob_outcome (__main__.Tests.test_missing_bob_outcome) ... ok
+test_missing_vertex (__main__.Tests.test_missing_vertex) ... ok
+test_ordinary_cap (__main__.Tests.test_ordinary_cap) ... ok
+test_overflow_rejected (__main__.Tests.test_overflow_rejected) ... ok
+test_parity (__main__.Tests.test_parity) ... ok
+test_perfect_bob_miss (__main__.Tests.test_perfect_bob_miss) ... ok
+test_region (__main__.Tests.test_region) ... ok
+test_zonal_cap (__main__.Tests.test_zonal_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.030s
+
+OK

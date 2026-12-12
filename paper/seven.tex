@@ -1,0 +1,162 @@
+\clearpage
+\appendix
+\section{Seven Alice axes and an unrestricted Bob}\label{sec:seven}
+Here is a variant in which \emph{both} critical efficiencies can be given exactly. Alice may measure along the three coordinate axes and the four body diagonals of a cube. Bob is free to choose \emph{any} direction on the sphere. In the one-perfect problem Bob is the perfect party. For use with the files, let $X$ in this appendix have these seven rows, each normalized,
+\[
+ (0,0,1),\ (0,1,0),\ (1,0,0),\ (1,-1,-1),\ (1,-1,1),\
+ (1,1,-1),\ (1,1,1).
+\]
+Reversing a row just relabels that spin. As in the main text, $B$ is the negative of the physical Bob outcome.
+
+\band{\key{Theorem.} On this menu the one-perfect and equal-efficiency thresholds are
+\begin{align*}
+ \rho_{7,1}&=\frac{6}{6\sqrt2+4\sqrt3-6}
+  \ \in [0.63738352502566372893,\,0.63738352502566372894],\\
+ \rho_{7,2}&=\frac{93468+\sqrt{93468^2+40720Q}}{2Q}\\
+ &\hspace{18mm}\in[0.81452950599499411931,\,0.81452950599499411932],
+\end{align*}
+where the radical sum $Q$ is specified in Appendix~\ref{sec:cubeeq}. Both endpoints are attained. The check uses \code{python3 -I -B verify.py --part seven}.}
+
+\subsection{The short one-perfect upper bound}
+On just the first three Alice settings use the two collections of spin columns $v$ formed by all signed permutations of $(1,1,0)$ and $(1,1,1)$. Use a separate Bob label parallel to $X^Tv$ for each column, padding $v$ with four zeros. Average within each collection. Give those averages weights $1$ and $2/3$, respectively, and subtract one third of the sum of the first three Alice click rates.
+
+For a deterministic Alice word with $k$ clicks on those three settings the best Bob scores are averages of $|v\cdot s|$. They are independent of the placement and signs of the clicks.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Number $k$ of coordinate clicks&0&1&2&3\\
+\midrule
+Average for $(1,1,0)$ & 0 & $2/3$ & 1 & 1\\
+Average for $(1,1,1)$ & 0 & 1 & 1 & $3/2$\\
+Combined score including $-k/3$ &0&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The singlet gives $t(\sqrt2+2\sqrt3/3-1)$ at efficiencies $(t,1)$. The local bound one implies $t\le\rho_{7,1}$. This number also appears in the prepare-and-measure result of Zambrini Cruzeiro \cite{zambrini}. The argument above derives the singlet upper bound directly. The matching model below also includes all four body diagonals on Alice's side.
+
+\clearpage
+\section{A small equal-efficiency Bell test}\label{sec:cubeeq}
+The group of 48 signed permutations of the three spatial coordinates induces signed permutations $g$ of the seven rows. When the axes are unoriented, the global reversal can be identified in computing absolute scores. Write $k,l$ for the numbers of Alice clicks on the three and four axis blocks. For a seed $(v,d,q)$ in the table, define
+\[
+ H_i(s)=\frac{1}{48}\sum_g\max\{0,\abs{v_i\cdot(gs)}
+                    +d_i\cdot |gs|+q_i\}.
+\]
+For a given $g$ this is the best Bob score for a label with spin coefficients $g^Tv_i$, click coefficients $|g|^Td_i$ and Bob marginal $q_i$. Direct that measurement along $X^Tg^Tv_i$. All group averages below include multiplicities.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rcccr@{}}
+\toprule
+$i$ & $v_i$ & $d_i$ & $q_i$ & weight $w_i$\\
+\midrule
+\input seeds.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+
+The inequality follows from the finite check
+\begin{equation}\label{eq:cubeineq}
+ \sum_iw_i H_i(s)-6536k-6896l\le 10180.
+\end{equation}
+The verifier partitions all $3^7$ words into 90 orbits. Fourteen saturate \eqref{eq:cubeineq}. The displayed table suffices to check this upper bound from scratch.
+
+Write $N_i=\norm{X^Tv_i}$. The quantum score at efficiencies $(t,t)$ is $Qt^2-93468t$, where
+\[
+ Q=\sum_i w_i\Big(N_i+\sum_j d_{ij}\Big)
+ \in[130094.75014039735217,\ 130094.75014039735218].
+\]
+Indeed the linear coefficient is $\sum_i w_iq_i-3(6536)-4(6896)$. The positive root at score 10180 gives $\rho_{7,2}$ in the theorem. This test alone gives a strict unrestricted improvement over $\sqrt{2/3}$. The larger test in Section~\ref{sec:upper} is stronger.
+
+\key{Why these columns matter for the model.} At equality a local law is supported on saturating Alice words, and for any positive-weight seed its average best score must equal its target. This turns the table into linear equations for the orbit masses. Establishing that Bob can respond in \emph{every} direction takes a further step.
+
+\clearpage
+\section{Fixing a single distribution for Alice}\label{sec:wordprob}
+For each model we draw an orbit, then a uniform Alice word $s$ in it up to global reversal. Multiply both reported spins by the same independent fair sign. The normalized law of this word is independent of both settings. Bob knows $s$ and can randomize his own output conditionally on $s$ and his chosen direction. The construction uses the same word distribution at every subsequent vertex.
+
+\subsection{Perfect Bob}
+Use unnormalized mass $C=1/\rho_{7,1}=\sqrt2+2\sqrt3/3-1$. The following eight representatives are in the order used in \code{seven\_one.json}. A zero denotes a missed detection.
+\begin{center}
+\begin{tabular}{@{}ccrr@{\hspace{32pt}}ccrr@{}}
+\toprule
+$i$ & Word & $k$ & $l$ & $i$ & Word & $k$ & $l$\\
+\midrule
+1 & \texttt{00+00++} & 1 & 2 & 5 & \texttt{0+----0} & 2 & 3\\
+2 & \texttt{00+0+++} & 1 & 3 & 6 & \texttt{0+---00} & 2 & 2\\
+3 & \texttt{00+++++} & 1 & 4 & 7 & \texttt{+---0-0} & 3 & 2\\
+4 & \texttt{0+-----} & 2 & 4 & 8 & \texttt{+--00-0} & 3 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Define the masses $p_i$ by fixing $(p_1,p_2,p_5,p_7)=(2/25,7/25,11/25,13/50)$, imposing $\sum_i l_i p_i=4$, and requiring the indicated total mass for each value of $k$.
+\[
+ \begin{array}{c|ccc}
+ k&1&2&3\\ \hline
+ \sum_{i:k_i=k}p_i & 2\sqrt3-3 & 3\sqrt2-2\sqrt3 & 2-2\sqrt2+2\sqrt3/3 .
+ \end{array}
+\]
+The eight equations are nonsingular. They give positive masses summing to $C$, with $\sum k_i p_i=3$. Transitivity on each block gives unit unnormalized single rate for every axis. There are 85 words after identifying reversals. Bob must always click and attain the vector of signed products $Xy$ before normalization. Dividing the measure by $C$ then gives the required nine cells.
+
+\subsection{Equal efficiencies}
+Put $t=\rho_{7,2}$. Take the 14 saturating orbits from \eqref{eq:cubeineq}, listed in \code{seven.json}. For a representative $s$ use the column
+\[
+ (1,k,l,H_1(s),\ldots,H_{12}(s))^T .
+\]
+Require the weighted sum to be $(1,3t,4t,R_1,\ldots,R_{12})^T$, where $R_i=t^2(N_i+\sum_j d_{ij})+tq_i$. The last 14 rows are invertible over $\mathbb Q$. Normalization follows from \eqref{eq:cubeineq} at equality and the root equation. The least orbit mass is greater than $0.00183912$. The 14 orbits give 173 words after identifying reversals. The remaining task is to get the seven signed products $t^2Xy$, the seven coincidences $t^2\mathbf1$ and Bob's single rate $t$ with these fixed probabilities.
+
+\clearpage
+\section{From vertices to the whole sphere}\label{sec:chamber}
+By cubic symmetry take $y_1\ge y_2\ge y_3\ge0$. In this chamber form a bounded polytope containing the unit ball's sector. Use the three chamber walls and the tangent inequalities $n\cdot y\le\norm n$ for the following nonzero normals.
+\begin{itemize}
+\item For perfect Bob take $(1,0,0)$, $(1,1,0)$, $(1,1,1)$ and 31 additional rational unit normals.
+\item For equal efficiencies take the 12 vectors $X^Tv_i$ with components made nonnegative and sorted in descending order, plus $(1,1,1)$ and 154 rational unit normals.
+\end{itemize}
+Each additional entry $(x,y,z,r)$ encodes $(x,y,z)/r$, checked using $x^2+y^2+z^2=r^2$, $r>0$. Both systems include the $y_1\le1$ constraint.
+
+\subsection{Why the vertex list is complete}
+The origin and the triples of plane indices in the data give the candidate vertices. Each triple is nonsingular. All remaining inequalities are checked strictly slack there. Hence every listed vertex is simple. Every pair of active planes at such a vertex determines an incident edge. Each such pair occurs twice in the list, which gives both endpoints, since the intersection with that line is a segment. The vertex graph is connected. Indeed a generic linear objective with a unique maximum can be increased along an incident edge at any other vertex, by the description of the tangent cone in terms of edge rays. Thus this nonempty set closed under taking neighbors is the complete vertex list.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Planes & Vertices & Edges\\
+\midrule
+One perfect on seven axes & 37 & 70 & 105\\
+Equal on seven axes & 170 & 336 & 504\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Interpolation is on Bob's side alone}
+At the origin Bob can click independently with the desired marginal and a fair sign. At all other vertices the following page checks a conditional distribution over Bob's three outcomes for each Alice word. Even though the vertex may be outside the ball, its target moment vector is well defined and affine in $y$. A convex decomposition into vertices therefore gives a local response for any desired unit $y$ in the chamber.
+
+For a direction outside the chamber use a signed coordinate permutation to move it into the chamber. Bob applies the corresponding permutation and signs to the \emph{known word}, including any necessary reversal to choose its canonical representative. He undoes that global reversal on his own spin. Invariance of the word law gives the original target after this change of variables. This changes no Alice output. A fixed tie rule and a finite triangulation can be used to make the choices measurable.
+
+\begin{center}
+\includegraphics[width=.88\linewidth]{chambers.pdf}
+\end{center}
+\vspace{-5pt}
+{\small\color{muted}Chamber edges in coordinates $(y_2/y_1,y_3/y_1)$ with the origin omitted. Rust dots mark the specified contact directions. Edge counts include the three edges from the origin.\par}
+
+\band{\key{The continuum step.} The outer polytope is useful because Bob's target is affine in his direction and all vertex strategies use the same Alice law. A new law for each vertex would lose this implication.}
+
+
+\clearpage
+\section{Exact Bob responses at the vertices}\label{sec:transfers}
+The following conventions make the vertex certificates reproducible. Take the listed Alice representatives, apply the 48 coordinate symmetries, and orient each resulting word by making its first nonzero symbol positive. Remove duplicates within each orbit. In the combined list sort lexicographically in order $-1,0,+1$. A word $s$ in an orbit of size $m_i$ has weight $p_i/m_i$. The fair shared sign is implicit.
+
+A vertex record gives the three incident plane indices, a string of reference Bob outcomes (before reversing to physical signs), and a list of allowed changes. Indices start at zero. Planes are ordered as $y_2-y_1\le0$, $y_3-y_2\le0$, $-y_3\le0$, then the tangents in the order of Appendix~\ref{sec:chamber}. The origin is handled separately.
+
+\subsection{Reconstructing the probabilities}
+In the equal case define the 15-component column
+\[
+ m(s,b)=(bs,\ |b|\,|s|,\ |b|).
+\]
+Start with the word's whole weight on its reference outcome $b_s$. A change with index $3j+q$ moves unknown weight $z$ from the reference for word $j$ to entry $q$ of $(0,+1,-1)$. Its column is the difference of the two $m$ vectors. Subtract the starting moments from the target in Appendix~\ref{sec:wordprob} and solve for these transfers.
+
+For a perfect Bob the column is just $bs$ in seven coordinates. Each listed index $j$ permits a move from $b_s$ to $-b_s$ on word $j$. The right side uses the unnormalized target $Xy$. In both cases the columns are independent. The exact weights are defined by any nonsingular row subsystem. All transferred amounts and remaining reference weights are strictly positive, checked by outward rational intervals. Dividing by each word weight gives a valid conditional law.
+
+\subsection{Checking consistency exactly}
+For equal efficiencies the transfer ranks $12,13,14,15$ occur at $3,8,59,265$ nonzero vertices. An interval containing zero is insufficient to verify the redundant rows. Put $K=\mathbb Q(\sqrt3)$. Every active plane has coefficients in $K$ and right side a constant in $K$ or a norm $N_i$. Cramer's rule expresses the vertex coordinates linearly in $1,N_1,\ldots,N_{12}$ over $K$. All residuals are thus linear combinations of $1,t,t^2,t^2N_i$ over $K$.
+
+The verifier reduces explicitly recognized square roots in $K$ by squaring to confirm them. It checks that each redundant residual is the zero expression or a scalar multiple of $Qt^2-93468t-10180$. This test requires no algebraic independence of the norms. For perfect Bob, every identity reduces to two coefficients in $K$ on $1,\sqrt2$. The transfer ranks $5,6,7$ occur at $4,9,56$ vertices. This proves the two matching models. Independent thinning finishes the proof of both thresholds. \hfill$\square$
+

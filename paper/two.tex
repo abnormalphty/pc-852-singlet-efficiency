@@ -1,0 +1,39 @@
+\clearpage
+\section{Two Alice settings by hand}\label{sec:two}
+Here is a short exact example with arbitrary efficiencies and any number of Bob settings. The two-input case on both sides is related to the loss-dependent CHSH facets studied by Branciard \cite{branciard}. We give one direct construction for all of Bob's columns simultaneously.
+
+Use reversed Bob signs. Let the two prescribed signed correlations before loss be $c_1(y),c_2(y)\in[-1,1]$ with unbiased signs. Keep the nine-cell convention of Section~\ref{sec:table}. Put
+\[
+ R_+=\sup_y |c_1(y)+c_2(y)|/2,\qquad
+ R_-=\sup_y |c_1(y)-c_2(y)|/2,\qquad p=ab.
+\]
+\band{\key{Criterion.} The full table is local exactly when
+\[
+                     p(1+R_++R_-)\le a+b .
+\]
+For the singlet with Alice's directions separated by angle $\alpha$ and all Bob directions, $R_+=\cos(\alpha/2)$ and $R_-=\sin(\alpha/2)$. Thus orthogonal axes are the most restrictive pair. Their thresholds are $1/\sqrt2$ and $2/(1+\sqrt2)$, respectively.}
+
+\key{Necessity.} Take two Bob columns approaching the two suprema and flip their output signs if needed. Map misses at each site to $+1$ after these flips. The sum of the first column's two correlators plus the difference in the second is at most 2 on every deterministic word. Only double misses contribute to the change in each correlator since the single-click signs are unbiased. In the limit this gives $2p(R_++R_-)+2(1-a)(1-b)\le2$.
+
+\key{Sufficiency.} Assume $a\ge1/2$. Smaller $a$ follows from the case $a=1/2$ by thinning, since the criterion then always holds. Put $e=b-p$, $t=2p-b$ and $\lambda=a-e\ge t$. Use a common fair sign multiplying both outputs. Before that sign, Alice has five possible pairs of responses.
+\[
+ \begin{array}{c|ccccc}
+ \text{pair}&(+,+)&(+,-)&(+,0)&(0,+)&(0,0)\\ \hline
+ \text{probability}&\lambda_+&\lambda_-&e&e&(1-a)(1-b)
+ \end{array}
+\]
+Split $\lambda$ into two nonnegative masses with $\lambda_\pm\ge(pR_\pm-e)_+$. This is possible since each lower bound is at most $\lambda$ and $p(R_++R_-)-2e\le\lambda$.
+
+For a fixed $y$ put $d_\pm=p(c_1(y)\pm c_2(y))/2$, so $|d_+|+|d_-|\le p$. Clip each to $[-\lambda_\pm,\lambda_\pm]$, then reduce magnitudes toward zero only as needed to make their sum of magnitudes at most $t$. Write $u_\pm$ for the result and $r_\pm=d_\pm-u_\pm$. Then $|r_+|+|r_-|\le e$. Indeed a single clipping loses at most $e$, two lose at most $p-\lambda\le e$, and if trimming to $t$ is needed the total loss is at most $p-t=e$.
+
+In the first two pairs let Bob's signed masses be $u_\pm$. Allocate total click mass $t$ between them above $|u_\pm|$ and below $\lambda_\pm$, possible by the sum bounds. In the next two pairs he always clicks with signed masses $r_++r_-$ and $r_+-r_-$ respectively. He misses in the last pair. In a pair of weight $w>0$ with click mass $x$ and signed mass $v$, his conditional sign probabilities are $(x\pm v)/(2w)$. Bob's single rate is $t+2e=b$, the coincidence rate in each row is $t+e=p$ and the correlations are $p c_i(y)$. The shared sign completes the nine cells. \hfill$\square$
+
+\subsection{A rational boundary test}
+Take the first two coordinate axes at Alice and $(3,4,0)/5$, $(3,-4,0)/5$ at Bob. Both suprema are $7/10$. The thresholds are $5/7$ and $5/6$. For $a=b=5/6$ the five weights above, in units of $1/72$, are $25,25,10,10,1$. Bob's click and signed masses in the same units can be taken as
+\[
+\begin{array}{c|ccccc}
+ y_1 & (25,25)&(15,-5)&(10,10)&(10,10)&(0,0)\\
+ y_2 & (15,-5)&(25,25)&(10,10)&(10,-10)&(0,0).
+\end{array}
+\]
+The script \code{two.py} reconstructs the nine cells. An independent finite decision in \code{finite\_lp.py} uses rational pivots to find a law at each threshold and a separating functional at each threshold plus $10^{-20}$.

@@ -1,0 +1,10 @@
+Perfect Bob
+ endpoint 5/7 positive word pairs 6
+ exact separator at endpoint + 10^-20 -4,-2,-2,1,1,1,1,1,1,1,1,1,-1
+ finite bisection 2925/4096 1463/2048
+Equal efficiencies
+ endpoint 5/6 positive word pairs 9
+ exact separator at endpoint + 10^-20 0,-2,0,0,-2,1,1,-1,1,1,1,1,-1
+ finite bisection 3413/4096 1707/2048
+Three-axis common-menu test passed.
+FINITE LP CHECKS PASSED

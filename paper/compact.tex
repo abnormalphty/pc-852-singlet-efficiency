@@ -1,0 +1,21 @@
+\clearpage
+\section{What a finite test can establish}\label{sec:compact}
+
+\band{\key{Proposition.} For the measurability convention in PC-852, locality on every finite menu is equivalent to locality on the full sphere. Both unrestricted critical efficiencies are attained. The thresholds on nested finite menus exhausting any fixed countable dense set on both sides converge from above to their respective unrestricted thresholds.}
+
+A menu specifies the allowed settings at each site. A local model for the sphere automatically restricts to any such lists. In the other direction, different finite menus may have different local models. We first show how to obtain a single compatible family of finite laws.
+
+\subsection{A common probability space}
+Index all settings by $I=(\{A\}\times\sphere)\cup(\{B\}\times\sphere)$ and let $O=\{-1,0,1\}$. For every finite $F\subset I$ take the simplex of all probability laws on $O^F$. The product of these simplexes is compact \cite{ziemer}. Impose two kinds of closed conditions on a point of this product.
+\begin{enumerate}
+\item For every $F'\subset F$, the law on $F'$ is the marginal of the law on $F$.
+\item The two-site pair marginals agree with the required nine probabilities for their settings.
+\end{enumerate}
+Every finite list of conditions is consistent. Take the union of all involved finite sets, draw the shared variable of a local model on this union and independently sample each site's answers to its listed settings conditionally on that variable. Use marginals of the resulting joint law for the constraints. By the finite intersection property there is a point satisfying all conditions.
+
+These compatible laws give a finitely additive probability on the cylinder algebra of $O^I$. Cylinder sets are closed and open in the compact product of finite discrete spaces. A countable disjoint union of cylinders that itself belongs to the algebra has a finite subcover, so at most finitely many members are nonempty. This proves countable additivity on the algebra. The extension theorem \cite{ziemer} gives a probability measure on the generated $\sigma$-algebra. Use the whole word as the hidden variable and the corresponding coordinate as each detector's answer. Each coordinate is measurable, precisely what the problem requires for a fixed setting. No joint measurability in the continuum of settings is needed.
+
+\subsection{Endpoints and dense sequences}
+On any finite menu the local tables form a closed polytope, the convex hull of finitely many deterministic assignments. The target table depends continuously on the efficiencies. Thus any positive limit of feasible efficiencies is feasible on that menu and, by the proposition's first part, on the full sphere if this holds for every menu. This proves attainment.
+
+For a nested sequence as stated, its thresholds decrease weakly to a limit. At that limit every finite set of settings from the dense sets has a local table by thinning and closedness. For any other finite menu, approximate its directions by dense-set directions and use continuity of the singlet probabilities and closedness of the same finite polytope. Apply the first part once more. This gives the claimed limit. For a common fine net, Appendix~\ref{sec:nets} supplies a quantitative version by a different argument.

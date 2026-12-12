@@ -1,0 +1,5 @@
+one, a=0.637383525025664, b=1.000000000000000, words=85, vertices=70
+Checked 2331 full physical tables, max cell error 6.59e-16
+equal, a=0.814529505994994, b=0.814529505994994, words=173, vertices=336
+Checked 2401 full physical tables, max cell error 6.55e-15
+SEVEN-AXIS NUMERICAL CROSS-CHECK PASSED
